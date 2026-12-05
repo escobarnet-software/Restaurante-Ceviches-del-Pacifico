@@ -918,6 +918,11 @@ html[lang="es"] .lang__opt[data-l="es"], html[lang="en"] .lang__opt[data-l="en"]
   .orderbar { left: auto; right: 90px; width: 360px; }
 }
 
+/* Entrada sutil de imágenes (ver app.js) */
+.js img.img-pre { opacity: 0; scale: 1.05; filter: blur(6px) saturate(.85);
+  transition: opacity 650ms ease, scale 1000ms var(--ease-out), filter 700ms ease !important; }
+.js img.img-pre.img-in { opacity: 1; scale: 1; filter: none; }
+
 /* ==========================================================
    Movimiento reducido: nada se desplaza, solo opacidad
    ========================================================== */

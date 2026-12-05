@@ -724,6 +724,26 @@
     });
   }
 
+  /* ---------------- Entrada sutil de las imágenes ----------------
+     Cada foto aparece con un fundido, un leve enfoque y un pequeño acercamiento
+     cuando entra en pantalla (y ya cargó). Siempre activo, como pidió el cliente. */
+  if ('IntersectionObserver' in window) {
+    const pics = $$('main img, .foot__logo').filter(img =>
+      !img.closest('.hero') && !img.classList.contains('deco') && !img.classList.contains('mt-ico'));
+    const show = img => requestAnimationFrame(() => {
+      img.classList.add('img-in');
+      // al terminar se quitan las clases para no interferir con otros efectos (hover, parallax)
+      setTimeout(() => img.classList.remove('img-pre', 'img-in'), 1100);
+    });
+    const ioImg = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const img = e.target; ioImg.unobserve(img);
+      if (img.complete && img.naturalWidth) show(img);
+      else { img.addEventListener('load', () => show(img), { once: true }); img.addEventListener('error', () => show(img), { once: true }); }
+    }), { rootMargin: '0px 0px -6% 0px', threshold: 0.12 });
+    pics.forEach(img => { img.classList.add('img-pre'); ioImg.observe(img); });
+  }
+
   /* ---------------- Aparición al hacer scroll ---------------- */
   $$('[data-reveal-group]').forEach(g => [...g.children].forEach((c, i) => {
     c.setAttribute('data-reveal', '');
@@ -766,12 +786,12 @@
       // o la parte baja de la portada (computadora). Así se ven desde el inicio.
       const photo = $('.hero__photo'), hero = $('.hero');
       const start = photo && photo.offsetHeight
-        ? photo.getBoundingClientRect().top + window.scrollY + 26
+        ? photo.getBoundingClientRect().top + window.scrollY + 24
         : hero.getBoundingClientRect().bottom + window.scrollY - 190;
       // que se vean completos al abrir la página, sin tocar los botones de la portada
       const acts = $('.hero__actions');
       const actsBottom = acts ? acts.getBoundingClientRect().bottom + window.scrollY : 0;
-      const startTop = Math.min(start, Math.max(actsBottom + 14, vh - 86));
+      const startTop = Math.min(start, Math.max(actsBottom + 12, vh - 88));
       const W = Math.min(64, vw * 0.1);
       swim.forEach(el => {
         const box = el.parentElement.getBoundingClientRect();
