@@ -582,7 +582,7 @@ html[lang="es"] .lang__opt[data-l="es"], html[lang="en"] .lang__opt[data-l="en"]
 .exp__head .h2 { max-width: min(17ch, 100%); }
 @media (min-width: 1024px) { .exp__head .h2 { max-width: 10.6em; text-wrap: wrap; } }
 /* computadora: bloque centrado (rueda + título + cóctel) */
-@media (min-width: 1024px) { .exp__head { display: flex; justify-content: center; gap: 32px; } .et-ico { flex: none; } .exp__head .h2 { margin-inline: 0; flex: 0 1 auto; } }
+@media (min-width: 1024px) { .exp__head { display: flex; justify-content: center; gap: 32px; } .et-ico { flex: none; } .et-ico--wheel { width: 74px; } .et-ico--cocktail { width: 66px; } .exp__head .h2 { margin-inline: 0; flex: 0 1 auto; } }
 
 /* Barquito y pescadito anclados al título: se mecen siempre y siguen un poco el desliz */
 .et-ico { height: auto; max-width: none; pointer-events: none; will-change: transform;
