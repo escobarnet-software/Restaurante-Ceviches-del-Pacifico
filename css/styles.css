@@ -684,7 +684,7 @@ html[lang="es"] .lang__opt[data-l="es"], html[lang="en"] .lang__opt[data-l="en"]
   font: 800 clamp(30px, 8vw, 68px)/1 var(--font-display); font-stretch: 70%;
   color: var(--red); text-transform: uppercase; text-wrap: balance; max-width: 16em;
 }
-.visit__where { text-wrap: balance; margin: 10px 0 0; font-size: 17px; font-weight: 700; color: var(--red); }
+.visit__where { text-wrap: balance; margin: 10px 0 0; font-size: 19px; font-weight: 700; color: var(--red); }
 @media (max-width: 1023px) { #visit-title, .visit__where { text-align: center; } }
 @media (min-width: 1024px) { .visit__where { font-size: 24px; margin-top: 14px; } }
 .visit__grid { display: grid; gap: 16px; margin-top: clamp(24px, 4vw, 44px); }
