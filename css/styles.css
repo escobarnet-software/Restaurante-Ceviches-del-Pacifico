@@ -587,11 +587,11 @@ html[lang="es"] .lang__opt[data-l="es"], html[lang="en"] .lang__opt[data-l="en"]
 .zt-slot--r { justify-self: start; }
 .et-ico { height: auto; max-width: none; pointer-events: none; will-change: transform;
   transform: translate3d(var(--fx, 0px), var(--fy, 0px), 0) rotate(var(--fr, 0deg)); }
-.et-ico--wheel { width: clamp(46px, 12vw, 74px); transform-origin: 50% 95%; animation: etRock 5s ease-in-out infinite alternate; }
-.et-ico--cocktail { width: clamp(42px, 11vw, 66px); transform-origin: 50% 95%; animation: etSwim 2.8s ease-in-out infinite alternate; }
+.et-ico--wheel { width: clamp(46px, 12vw, 74px); transform-origin: 50% 95%; animation: etRock 5.4s ease-in-out infinite alternate; }
+.et-ico--cocktail { width: clamp(42px, 11vw, 66px); transform-origin: 50% 95%; animation: etSwim 4.6s ease-in-out infinite alternate; }
 @media (min-width: 1024px) { .zone__head { display: flex; justify-content: center; gap: 32px; } .zone__title { flex: 0 1 auto; } }
-@keyframes etRock { from { rotate: -3deg; translate: 0 2px; } to { rotate: 3deg; translate: 0 -3px; } }
-@keyframes etSwim { 0% { translate: 0 2px; rotate: -6deg; } 50% { translate: 0 -5px; rotate: 2deg; } 100% { translate: 0 1px; rotate: 7deg; } }
+@keyframes etRock { from { translate: 0 2px; } to { translate: 0 -4px; } }
+@keyframes etSwim { from { translate: 0 2px; } to { translate: 0 -4px; } }
 .exp .lead { color: var(--on-navy-muted); margin: 16px 0 0; }
 .exp__grid { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .ph { overflow: hidden; border-radius: var(--r-m); background: var(--navy-2); }

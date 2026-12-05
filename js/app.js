@@ -856,12 +856,31 @@
         const begin = fTop - vh * 0.35, end = sTop - vh * 0.45;
         const p = Math.max(0, Math.min(1, (sy - begin) / Math.max(1, end - begin)));
         const e = easeIO(p), r = 1 - e, bump = Math.sin(p * Math.PI);
-        const wig = Math.sin(p * Math.PI * 3) * Math.min(44, vw * 0.08) * bump * dir;
-        const rot = dir < 0 ? Math.sin(p * Math.PI * 4) * 12 * bump : Math.sin(p * Math.PI * 5) * 18 * bump;
-        el.style.setProperty('--fx', `${(dx0 * r + wig).toFixed(1)}px`);
-        el.style.setProperty('--fy', `${(dy0 * r).toFixed(1)}px`);
-        el.style.setProperty('--fr', `${rot.toFixed(1)}deg`);
+        // flotan: sin vaivén lateral, solo un leve sube-baja mientras viajan
+        const bob = Math.sin(p * Math.PI * 3) * 6 * bump;
+        const rot = Math.sin(p * Math.PI) * 2 * dir;
+        el._t = [dx0 * r, dy0 * r + bob, rot];
+        if (!el._c) el._c = el._t.slice();
       });
+      if (!glide) glide = requestAnimationFrame(step4);
+    };
+    // las posiciones siguen al desliz con retardo para que el movimiento sea lento y suave
+    let glide = 0;
+    const step4 = () => {
+      glide = 0;
+      let moving = false;
+      trav.forEach(el => {
+        if (!el._t) return;
+        for (let i = 0; i < 3; i++) {
+          const d = el._t[i] - el._c[i];
+          el._c[i] = Math.abs(d) < 0.05 ? el._t[i] : el._c[i] + d * 0.06;
+          if (el._c[i] !== el._t[i]) moving = true;
+        }
+        el.style.setProperty('--fx', `${el._c[0].toFixed(2)}px`);
+        el.style.setProperty('--fy', `${el._c[1].toFixed(2)}px`);
+        el.style.setProperty('--fr', `${el._c[2].toFixed(2)}deg`);
+      });
+      if (moving) glide = requestAnimationFrame(step4);
     };
     const rt = () => { if (!t4) { t4 = true; requestAnimationFrame(tr); } };
     window.addEventListener('scroll', rt, { passive: true });
