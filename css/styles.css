@@ -577,17 +577,18 @@ html[lang="es"] .lang__opt[data-l="es"], html[lang="en"] .lang__opt[data-l="en"]
 .exp::after { content: ""; position: absolute; width: 300px; height: 300px; left: -90px; bottom: -80px; background: var(--curl) no-repeat center / contain; filter: invert(1); opacity: .07; pointer-events: none; }
 .exp__head { text-align: center; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: clamp(8px, 3vw, 32px); }
 .exp__head .h2 { margin-inline: auto; text-wrap: balance; }
-.et-ico--boat { justify-self: end; }
-.et-ico--fish { justify-self: start; }
+.et-ico--beach { justify-self: end; }
+.et-ico--cocktail { justify-self: start; }
 .exp__head .h2 { max-width: min(17ch, 100%); }
-@media (min-width: 1024px) { .exp__head .h2 { max-width: none; } }
+@media (min-width: 1024px) { .exp__head .h2 { max-width: 13em; } }
+@media (min-width: 1280px) { .exp__head .h2 { max-width: none; white-space: nowrap; } }
 /* Barquito y pescadito anclados al título: se mecen siempre y siguen un poco el desliz */
 .et-ico { height: auto; max-width: none; pointer-events: none; will-change: transform;
   transform: translate3d(var(--fx, 0px), var(--fy, 0px), 0) rotate(var(--fr, 0deg)); }
-.et-ico--boat { width: clamp(42px, 11vw, 92px); transform-origin: 50% 85%; animation: etRock 3.6s ease-in-out infinite alternate; }
-.et-ico--fish { width: clamp(46px, 12vw, 100px); animation: etSwim 2.8s ease-in-out infinite alternate; }
+.et-ico--beach { width: clamp(46px, 12vw, 104px); transform-origin: 50% 85%; animation: etRock 3.6s ease-in-out infinite alternate; }
+.et-ico--cocktail { width: clamp(44px, 11.5vw, 96px); transform-origin: 50% 95%; animation: etSwim 2.8s ease-in-out infinite alternate; }
 @keyframes etRock { from { rotate: -7deg; translate: 0 3px; } to { rotate: 7deg; translate: 0 -4px; } }
-@keyframes etSwim { 0% { translate: 6px 0; rotate: 4deg; } 50% { translate: -2px -5px; rotate: -3deg; } 100% { translate: -8px 2px; rotate: 5deg; } }
+@keyframes etSwim { 0% { translate: 0 2px; rotate: -6deg; } 50% { translate: 0 -5px; rotate: 2deg; } 100% { translate: 0 1px; rotate: 7deg; } }
 .exp .lead { color: var(--on-navy-muted); margin: 16px 0 0; }
 .exp__grid { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .ph { overflow: hidden; border-radius: var(--r-m); background: var(--navy-2); }
