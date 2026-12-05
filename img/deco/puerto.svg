@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440">
+  <!-- Ilustración original: atardecer en el muelle del Puerto de La Libertad -->
+  <defs>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F4A21C"/>
+      <stop offset=".55" stop-color="#F6C25F"/>
+      <stop offset="1" stop-color="#FBE3A6"/>
+    </linearGradient>
+    <linearGradient id="sol" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6E01A"/>
+      <stop offset="1" stop-color="#F06024"/>
+    </linearGradient>
+    <linearGradient id="mar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#183078"/>
+      <stop offset="1" stop-color="#111D36"/>
+    </linearGradient>
+    <linearGradient id="vela" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6E01A"/>
+      <stop offset=".5" stop-color="#F4A21C"/>
+      <stop offset="1" stop-color="#F06024"/>
+    </linearGradient>
+    <clipPath id="horizonte"><rect width="600" height="272"/></clipPath>
+  </defs>
+  <rect width="600" height="440" fill="url(#cielo)"/>
+  <!-- abanicos del cielo, como en las artes del restaurante -->
+  <g fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round">
+    <path d="M40 70a18 18 0 0 1 36 0M76 70a18 18 0 0 1 36 0M58 48a18 18 0 0 1 36 0"/>
+    <path d="M500 60a18 18 0 0 1 36 0M536 60a18 18 0 0 1 36 0M518 38a18 18 0 0 1 36 0"/>
+  </g>
+  <!-- cerros -->
+  <path d="M0 272V196c40-26 80-34 120-22 30-30 74-40 116-18 26 14 40 34 62 46 20 12 46 18 70 26 8 3 14 30 14 44Z" fill="#C98A3A"/>
+  <path d="M0 272V226c34-16 70-18 104-6 26-14 60-14 92 4 20 12 44 22 70 30 10 4 14 10 16 18Z" fill="#A8652C"/>
+  <!-- sol -->
+  <circle cx="420" cy="250" r="78" fill="url(#sol)" clip-path="url(#horizonte)"/>
+  <!-- mar -->
+  <rect y="270" width="600" height="170" fill="url(#mar)"/>
+  <g stroke="#F4A21C" stroke-linecap="round" stroke-width="4">
+    <path d="M350 290h120M372 306h76M388 322h44M398 338h24" opacity=".85"/>
+  </g>
+  <g fill="none" stroke="#F4EFE7" stroke-opacity=".25" stroke-width="2" stroke-linecap="round">
+    <path d="M30 360c12 0 12-6 24-6s12 6 24 6 12-6 24-6 12 6 24 6"/>
+    <path d="M440 390c12 0 12-6 24-6s12 6 24 6 12-6 24-6 12 6 24 6"/>
+    <path d="M220 410c12 0 12-6 24-6s12 6 24 6 12-6 24-6 12 6 24 6"/>
+  </g>
+  <!-- muelle sobre pilotes -->
+  <g fill="#0B1428">
+    <rect x="70" y="252" width="470" height="9" rx="2"/>
+    <g>
+      <rect x="84" y="261" width="5" height="40"/><rect x="112" y="261" width="5" height="40"/><rect x="140" y="261" width="5" height="40"/>
+      <rect x="168" y="261" width="5" height="40"/><rect x="196" y="261" width="5" height="40"/><rect x="224" y="261" width="5" height="40"/>
+      <rect x="252" y="261" width="5" height="40"/><rect x="280" y="261" width="5" height="40"/><rect x="308" y="261" width="5" height="40"/>
+      <rect x="336" y="261" width="5" height="40"/><rect x="364" y="261" width="5" height="40"/><rect x="392" y="261" width="5" height="40"/>
+      <rect x="420" y="261" width="5" height="40"/><rect x="448" y="261" width="5" height="40"/><rect x="476" y="261" width="5" height="40"/>
+      <rect x="504" y="261" width="5" height="40"/><rect x="530" y="261" width="5" height="40"/>
+    </g>
+    <!-- barandas -->
+    <path d="M70 252v-10h470v10" fill="none" stroke="#0B1428" stroke-width="3"/>
+    <!-- casetas y grúa de las lanchas -->
+    <path d="M430 242v-22l18-14 18 14v22Z"/>
+    <path d="M474 242v-18l14-11 14 11v18Z"/>
+    <path d="M512 242v-50h4v50Z"/><path d="M514 194l-30 18" stroke="#0B1428" stroke-width="3"/>
+    <path d="M486 212v14" stroke="#0B1428" stroke-width="2"/>
+  </g>
+  <!-- lancha colgada de la grúa -->
+  <path d="M476 226h20l-4 7h-12Z" fill="#CC0C0C"/>
+  <!-- velero del logo -->
+  <g transform="translate(196 300)">
+    <path d="M32 0v60" stroke="#0B1428" stroke-width="3"/>
+    <path d="M34 4l40 52H34Z" fill="url(#vela)"/>
+    <path d="M30 10L0 56h30Z" fill="url(#vela)" opacity=".92"/>
+    <path d="M32 0l14 5-14 5Z" fill="#CC0C0C"/>
+    <path d="M-6 60h88l-10 16H4Z" fill="#780C18"/>
+    <path d="M-3 66h82l-4 6H1Z" fill="#183078"/>
+  </g>
+  <!-- palmera -->
+  <g transform="translate(40 150)">
+    <path d="M30 140c-2-44 4-84 22-118" fill="none" stroke="#0B1428" stroke-width="9" stroke-linecap="round"/>
+    <g fill="#0B1428">
+      <path d="M52 22c-24-10-48-4-62 14 20-6 38-8 62-14Z"/>
+      <path d="M52 22c-10-22-32-30-54-26 22 6 38 14 54 26Z"/>
+      <path d="M52 22c10-22 34-28 56-20-22 4-40 10-56 20Z"/>
+      <path d="M52 22c24-4 46 6 56 26-18-12-36-18-56-26Z"/>
+      <path d="M52 22c4 22-4 42-20 56 8-20 14-36 20-56Z"/>
+    </g>
+  </g>
+  <!-- arena -->
+  <path d="M0 440V300c40-6 80-4 110 10 20 10 28 40 36 130Z" fill="#E8B866"/>
+  <path d="M0 440V330c30-4 58 0 80 12" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+  <!-- gaviotas -->
+  <g fill="none" stroke="#111D36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M250 110q8-8 16 0q8-8 16 0"/>
+    <path d="M300 140q6-6 12 0q6-6 12 0"/>
+    <path d="M214 150q5-5 10 0q5-5 10 0"/>
+  </g>
+</svg>

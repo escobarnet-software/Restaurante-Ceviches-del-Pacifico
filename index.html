@@ -113,10 +113,6 @@
                poster="img/video/malecon-poster.webp" width="720" height="404" aria-label="Vista aérea del Malecón del Puerto de La Libertad" data-i18n-aria="hero.videoAria">
           <source data-src="video/malecon.mp4" data-src-movil="video/malecon-540.mp4" type="video/mp4">
         </video>
-        <button class="hero__play" id="heroPlay" type="button" aria-label="Reproducir video" hidden>
-          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
-          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
-        </button>
       </div>
       <div class="hero__copy">
         <h1 id="hero-title" class="hero__title" data-enter="2" data-i18n="hero.title">Ceviches del Pacífico</h1>
@@ -135,7 +131,7 @@
       <figure class="hero__photo" data-enter="5">
         <picture>
           <source media="(max-width: 700px)" srcset="img/fotos/malecon-tarde-960.webp">
-          <img src="img/fotos/malecon-tarde.webp" width="1600" height="1066" alt="El malecón del Puerto de La Libertad al caer la tarde, con palmeras y el mar" fetchpriority="high" decoding="async">
+          <img data-parallax="0.08" src="img/fotos/malecon-tarde.webp" width="1600" height="1066" alt="El malecón del Puerto de La Libertad al caer la tarde, con palmeras y el mar" fetchpriority="high" decoding="async">
         </picture>
       </figure>
     </div>
@@ -145,12 +141,15 @@
   <!-- MENÚ -->
   <section class="menu" id="menu" aria-labelledby="menu-title">
     <div class="wrap menu__wrap">
-      <header class="menu__head">
+      <header class="menu__head" data-reveal>
         <h2 id="menu-title" class="h2" data-i18n="menu.title">Menú</h2>
         <div class="ornament" aria-hidden="true"><i></i></div>
       </header>
 
-      <div class="ask">
+      <img class="deco deco--m1" src="img/deco/pez-azul.svg" width="220" height="80" alt="" aria-hidden="true" data-parallax="-0.18">
+      <img class="deco deco--m2" src="img/deco/pez-azul.svg" width="220" height="80" alt="" aria-hidden="true" data-parallax="0.14">
+      <div class="menu__layout">
+      <div class="ask" data-reveal>
         <p class="ask__q" data-i18n="ask.q">¿Desea ordenar?</p>
         <p class="ask__hint" data-i18n="ask.hint">Toque + en sus platillos y le armamos el mensaje para WhatsApp.</p>
         <div class="chip-select">
@@ -163,18 +162,11 @@
 
       <p class="tipnote" data-i18n="menu.tip">Precios en dólares. Más 10% de propina.</p>
 
-      <!-- RESUMEN DE ORDEN -->
+      <!-- RESUMEN DE ORDEN: datos + ticket impreso -->
       <div class="order" id="orden" aria-labelledby="order-title">
-        <div class="order__card">
+        <div class="order__card" data-reveal>
           <h3 id="order-title" class="order__title" data-i18n="order.title">Su orden</h3>
-          <p class="order__empty" id="orderEmpty" data-i18n="order.empty">Aún no ha agregado platillos. Toque + en cualquier platillo del menú.</p>
-          <ul class="order__list" id="orderList"></ul>
-          <dl class="order__totals" id="orderTotals" hidden>
-            <div><dt data-i18n="order.subtotal">Subtotal</dt><dd id="tSub">$0.00</dd></div>
-            <div><dt data-i18n="order.tip">Propina (10%)</dt><dd id="tTip">$0.00</dd></div>
-            <div class="total"><dt data-i18n="order.total">Total aproximado</dt><dd id="tTotal">$0.00</dd></div>
-          </dl>
-
+          <p class="order__lead" data-i18n="order.lead">Complete sus datos y revise el ticket antes de enviarlo.</p>
           <div class="order__fields">
             <div class="field">
               <span id="people2Lbl" data-i18n="order.people">Personas</span>
@@ -194,9 +186,9 @@
             </label>
           </div>
 
-          <div class="preview" id="preview" hidden>
-            <p class="preview__label" data-i18n="order.preview">Así le llegará su mensaje al restaurante</p>
-            <div class="bubble"><pre id="msgPreview"></pre><span class="bubble__tick" aria-hidden="true">✓✓</span></div>
+          <div class="printer" aria-hidden="true"><span class="printer__led"></span><span class="printer__slot"></span></div>
+          <div class="ticket-slot">
+            <div class="ticket" id="ticket" role="region" aria-label="Ticket de su orden" data-i18n-aria="order.ticketAria"></div>
           </div>
 
           <a class="btn btn--wa btn--lg btn--block" id="sendBtn" href="https://wa.me/50379093817" target="_blank" rel="noopener" aria-disabled="true">
@@ -206,22 +198,25 @@
           <p class="order__fine" data-i18n="order.fine">Se abrirá WhatsApp con su mensaje listo. Usted decide cuándo enviarlo.</p>
         </div>
       </div>
+      </div>
     </div>
   </section>
 
   <!-- LA EXPERIENCIA -->
   <section class="exp" id="experiencia" aria-labelledby="exp-title">
+    <img class="deco deco--e1" src="img/deco/pez-blanco.svg" width="220" height="80" alt="" aria-hidden="true" data-parallax="-0.15">
+    <img class="deco deco--e2" src="img/deco/abanicos.svg" width="290" height="120" alt="" aria-hidden="true" data-parallax="0.08">
     <div class="wrap">
       <div class="exp__head">
-        <h2 id="exp-title" class="h2" data-i18n="exp.title">La experiencia: el malecón, el atardecer y el Pacífico enfrente</h2>
+        <h2 id="exp-title" class="h2" data-reveal data-i18n="exp.title">La experiencia: el malecón, el atardecer y el Pacífico enfrente</h2>
         <p class="lead" data-i18n="exp.lead">Estamos en el complejo turístico del Malecón del Puerto de La Libertad. Brisa de mar, el muelle a la vista y una mesa para toda la familia.</p>
       </div>
       <div class="exp__grid">
-        <figure class="ph ph--a"><img src="img/fotos/muelle-atardecer-960.webp" srcset="img/fotos/muelle-atardecer-500.webp 500w, img/fotos/muelle-atardecer-960.webp 960w, img/fotos/muelle-atardecer.webp 1600w" sizes="(max-width: 700px) 92vw, 50vw" width="1600" height="1062" loading="lazy" decoding="async" alt="Atardecer frente al muelle de La Libertad"></figure>
-        <figure class="ph ph--b"><img src="img/fotos/malecon-palmeras-960.webp" srcset="img/fotos/malecon-palmeras-960.webp 960w, img/fotos/malecon-palmeras.webp 1600w" sizes="(max-width: 700px) 70vw, 40vw" width="960" height="720" loading="lazy" decoding="async" alt="Paseo del malecón con palmeras junto al mar"></figure>
-        <figure class="ph ph--c"><img src="img/fotos/atardecer-960.webp" srcset="img/fotos/atardecer-960.webp 960w, img/fotos/atardecer.webp 1280w" sizes="(max-width: 700px) 70vw, 40vw" width="960" height="640" loading="lazy" decoding="async" alt="El sol se oculta sobre la costa de La Libertad"></figure>
+        <figure class="ph ph--a" data-reveal><img data-parallax="0.08" src="img/fotos/muelle-atardecer-960.webp" srcset="img/fotos/muelle-atardecer-500.webp 500w, img/fotos/muelle-atardecer-960.webp 960w, img/fotos/muelle-atardecer.webp 1600w" sizes="(max-width: 700px) 92vw, 50vw" width="1600" height="1062" loading="lazy" decoding="async" alt="Atardecer frente al muelle de La Libertad"></figure>
+        <figure class="ph ph--b" data-reveal style="--d:120ms"><img data-parallax="0.06" src="img/fotos/malecon-palmeras-960.webp" srcset="img/fotos/malecon-palmeras-960.webp 960w, img/fotos/malecon-palmeras.webp 1600w" sizes="(max-width: 700px) 70vw, 40vw" width="960" height="720" loading="lazy" decoding="async" alt="Paseo del malecón con palmeras junto al mar"></figure>
+        <figure class="ph ph--c" data-reveal style="--d:200ms"><img data-parallax="0.06" src="img/fotos/atardecer-960.webp" srcset="img/fotos/atardecer-960.webp 960w, img/fotos/atardecer.webp 1280w" sizes="(max-width: 700px) 70vw, 40vw" width="960" height="640" loading="lazy" decoding="async" alt="El sol se oculta sobre la costa de La Libertad"></figure>
       </div>
-      <ul class="exp__facts">
+      <ul class="exp__facts" data-reveal-group>
         <li><b data-i18n="exp.f1t">Vista al mar</b><span data-i18n="exp.f1">El muelle y la playa a unos pasos.</span></li>
         <li><b data-i18n="exp.f2t">Para la familia</b><span data-i18n="exp.f2">Mesas para el grupo completo.</span></li>
         <li><b data-i18n="exp.f3t">Al atardecer</b><span data-i18n="exp.f3">La mejor hora para una mariscada.</span></li>
@@ -231,20 +226,24 @@
 
   <!-- OPINIONES -->
   <section class="rev" id="opiniones" aria-labelledby="rev-title">
+    <img class="deco deco--fans1" src="img/deco/abanicos.svg" width="290" height="120" alt="" aria-hidden="true" data-parallax="-0.1">
+    <img class="deco deco--fans2" src="img/deco/abanicos.svg" width="290" height="120" alt="" aria-hidden="true" data-parallax="0.1">
+    <img class="deco deco--r1" src="img/deco/pez-blanco.svg" width="220" height="80" alt="" aria-hidden="true" data-parallax="-0.22">
+    <img class="deco deco--r2" src="img/deco/pez-blanco.svg" width="220" height="80" alt="" aria-hidden="true" data-parallax="0.16">
     <div class="wrap">
       <div class="rev__top">
         <div>
-          <h2 id="rev-title" class="h2" data-i18n="rev.title">Lo que más destacan nuestros clientes</h2>
+          <h2 id="rev-title" class="h2" data-reveal data-i18n="rev.title">Lo que más destacan nuestros clientes</h2>
         </div>
-        <a class="score" href="https://www.google.com/maps/search/?api=1&query=Restaurante%20Ceviches%20del%20Pac%C3%ADfico%20La%20Libertad" target="_blank" rel="noopener">
+        <div class="score" data-reveal>
           <span class="score__num">4.5</span>
           <span class="score__meta">
             <span class="stars stars--lg" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="half"></i></span>
-            <span class="link-u" data-i18n="rev.google">Calificación en Google</span>
+            <span data-i18n="rev.google">Calificación de nuestros clientes</span>
           </span>
-        </a>
+        </div>
       </div>
-      <ul class="rev__grid">
+      <ul class="rev__grid" data-reveal-group>
         <li class="rcard">
           <span class="rcard__ico" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-hand"/></svg></span>
           <h3 data-i18n="rev.c4t">La atención</h3>
@@ -271,7 +270,9 @@
 
   <!-- FRASE DE LA CASA -->
   <section class="promise" aria-label="Nuestra promesa" data-i18n-aria="promise.aria">
-    <div class="wrap">
+    <img class="deco deco--p1" src="img/deco/pez-blanco.svg" width="220" height="80" alt="" aria-hidden="true" data-parallax="-0.2">
+    <img class="deco deco--p2" src="img/deco/pez-blanco.svg" width="220" height="80" alt="" aria-hidden="true" data-parallax="0.18">
+    <div class="wrap" data-reveal>
       <div class="promise__horizon" aria-hidden="true"><i></i><img class="promise__boat" src="img/barco-160.webp" width="160" height="160" alt="" loading="lazy"><i></i></div>
       <blockquote class="promise__quote">
         <p class="promise__text" data-i18n="promise.text">Los esperamos para brindarles la mejor atención y los platillos más deliciosos.</p>
@@ -283,10 +284,10 @@
   <!-- UBICACIÓN Y HORARIO -->
   <section class="visit" id="ubicacion" aria-labelledby="visit-title">
     <div class="wrap">
-      <h2 id="visit-title" class="h2" data-i18n="visit.title">Ubicación y horario</h2>
-      <p class="type-moment" data-i18n="visit.where">A un costado de Sunset Park, en el Puerto de La Libertad</p>
+      <h2 id="visit-title" class="h2" data-reveal data-i18n="visit.title">Ubicación y horario</h2>
+      <p class="type-moment" data-reveal style="--d:80ms" data-i18n="visit.where">A un costado de Sunset Park, en el Puerto de La Libertad</p>
       <div class="visit__grid">
-        <div class="visit__panel">
+        <div class="visit__panel" data-reveal>
           <p class="visit__addr" data-i18n="visit.addr">Complejo turístico del Malecón del Puerto de La Libertad, El Salvador.</p>
           <div class="visit__btns">
             <a class="btn btn--map btn--gmaps" href="https://www.google.com/maps/search/?api=1&query=Restaurante%20Ceviches%20del%20Pac%C3%ADfico%2C%20FMPH%2BPR3%2C%20La%20Libertad%2C%20El%20Salvador" target="_blank" rel="noopener">
@@ -302,6 +303,10 @@
             <div data-days="6,0"><dt data-i18n="visit.we">Sábado y domingo</dt><dd>9 a. m. – 8 p. m.</dd></div>
           </dl>
         </div>
+        <figure class="postal" data-reveal style="--d:120ms">
+          <div class="postal__img"><img src="img/deco/puerto.svg" width="600" height="440" alt="Ilustración del muelle del Puerto de La Libertad al atardecer" data-i18n-alt="visit.postalAlt" loading="lazy" data-parallax="0.05"></div>
+          <figcaption><span class="postal__stamp" aria-hidden="true"><img src="img/barco-96.webp" width="40" height="40" alt=""></span><span><b data-i18n="visit.postal">Puerto de La Libertad</b><span>El Salvador</span></span></figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -325,6 +330,12 @@
         <li><a href="https://wa.me/50379093817" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wa"/></svg></a></li>
       </ul>
     </div>
+    <div class="foot__cta">
+      <p class="foot__cta-t" data-i18n="foot.ctaT">¿Listo para ordenar?</p>
+      <p class="foot__cta-s" data-i18n="foot.ctaS">Arme su orden en el menú y envíela por WhatsApp.</p>
+      <a class="btn btn--primary" href="#menu"><span data-i18n="hero.cta">Ver el menú</span></a>
+      <a class="btn btn--wa" href="https://wa.me/50379093817" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="foot.wa">Escribir por WhatsApp</span></a>
+    </div>
   </div>
   <div class="wrap foot__legal">
     <p class="credits"><span data-i18n="foot.credits">Fotos del malecón:</span> Ayaita, Efegé y ElmerGuevara, vía Wikimedia Commons (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>). <span data-i18n="foot.dishes">Fotos de platillos: Ceviches del Pacífico.</span></p>
@@ -344,7 +355,7 @@
   <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wa"/></svg>
 </a>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <!-- Íconos -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -357,6 +368,10 @@
     <symbol id="i-ig" viewBox="0 0 48 48"><defs><radialGradient id="igg" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect x="4" y="4" width="40" height="40" rx="11" fill="url(#igg)"/><rect x="13" y="13" width="22" height="22" rx="6.5" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="5.5" fill="none" stroke="#fff" stroke-width="3"/><circle cx="31.3" cy="16.7" r="1.7" fill="#fff"/></symbol>
     <symbol id="i-tt" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="11" fill="#111"/><path fill="#25F4EE" d="M30.4 12.5c.6 2.9 2.6 4.9 5.5 5.2v3.9a9.6 9.6 0 0 1-5.5-1.8v8.3a7.7 7.7 0 1 1-7.7-7.7h.9v4.1a3.6 3.6 0 1 0 2.7 3.5V12.5z" transform="translate(-1.2 -.8)"/><path fill="#FE2C55" d="M30.4 12.5c.6 2.9 2.6 4.9 5.5 5.2v3.9a9.6 9.6 0 0 1-5.5-1.8v8.3a7.7 7.7 0 1 1-7.7-7.7h.9v4.1a3.6 3.6 0 1 0 2.7 3.5V12.5z" transform="translate(1.2 .8)"/><path fill="#fff" d="M30.4 12.5c.6 2.9 2.6 4.9 5.5 5.2v3.9a9.6 9.6 0 0 1-5.5-1.8v8.3a7.7 7.7 0 1 1-7.7-7.7h.9v4.1a3.6 3.6 0 1 0 2.7 3.5V12.5z"/></symbol>
     <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g><rect x="7" y="13" width="3" height="3" rx=".8" fill="#CC0C0C"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 13.9c1.6.7 2.7 2.4 3 5.1"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+    <symbol id="i-raise" viewBox="0 0 24 24"><path d="M8 12.5V5.6a1.4 1.4 0 0 1 2.8 0V11m0-.5V4.2a1.4 1.4 0 0 1 2.8 0V11m0-.4V5.4a1.4 1.4 0 0 1 2.8 0v7.4c0 4.3-2.6 7.2-6.2 7.2-2.4 0-4-1.3-5.4-3.8l-1.7-3a1.4 1.4 0 0 1 2.3-1.6l1.4 1.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12H5z"/><path d="M8.5 11h7M8.5 15h5"/></g></symbol>
     <symbol id="i-plate" viewBox="0 0 48 48"><circle cx="24" cy="26" r="15" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M14 26c3-4 7-6 10-6s7 2 10 6c-3 3-6 5-10 5s-7-2-10-5Z" fill="#F06024"/><circle cx="29" cy="24.5" r="1.4" fill="#111D36"/><path d="M33 26l4-3v6Z" fill="#F06024"/></symbol>
     <symbol id="i-glass" viewBox="0 0 48 48"><path d="M13 10h22l-9 13v12h6v3H16v-3h6V23Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16.5 14h15l-6 8.5h-3Z" fill="#F0B400"/><circle cx="33" cy="10" r="4.5" fill="none" stroke="#CC0C0C" stroke-width="2.4"/></symbol>
     <symbol id="i-wave" viewBox="0 0 48 48"><circle cx="31" cy="15" r="6" fill="#F0B400"/><path d="M4 28c4 0 4-3 8-3s4 3 8 3 4-3 8-3 4 3 8 3 4-3 8-3M4 36c4 0 4-3 8-3s4 3 8 3 4-3 8-3 4 3 8 3 4-3 8-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>

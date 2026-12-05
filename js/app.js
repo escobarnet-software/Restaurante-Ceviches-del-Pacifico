@@ -21,13 +21,17 @@
     'hero.title': 'Ceviches del Pacífico',
     'hero.sub': 'All the flavor of the Pacific',
     'hero.cta': 'See the menu', 'hero.hours': 'See opening hours',
-    'rating.aria': '4.5 out of 5 stars on Google', 'rating.src': 'on Google',
+    'rating.aria': '4.5 out of 5 stars from our guests',
     'menu.eyebrow': 'Our menu', 'menu.title': 'Menu',
     'ask.q': 'Would you like to order?',
     'ask.hint': 'Tap + on your dishes and we will write the WhatsApp message for you.',
     'ask.people': 'We are', 'ask.peopleAria': 'Number of people', 'ask.choose': 'how many?',
     'menu.tip': 'Prices in US dollars. Plus 10% tip.',
     'order.title': 'Your order',
+    'order.lead': 'Fill in your details and check the ticket before sending it.',
+    'order.ticketAria': 'Your order ticket',
+    'visit.postal': 'Puerto de La Libertad', 'visit.postalAlt': 'Illustration of the Puerto de La Libertad pier at sunset',
+    'foot.ctaT': 'Ready to order?', 'foot.ctaS': 'Build your order from the menu and send it on WhatsApp.', 'foot.wa': 'Message us on WhatsApp',
     'order.empty': 'No dishes yet. Tap + on any dish in the menu.',
     'order.subtotal': 'Subtotal', 'order.tip': 'Tip (10%)', 'order.total': 'Approximate total',
     'order.people': 'People', 'order.time': 'Arrival time',
@@ -43,7 +47,7 @@
     'exp.f1t': 'Sea view', 'exp.f1': 'The pier and the beach a few steps away.',
     'exp.f2t': 'For the family', 'exp.f2': 'Tables for the whole group.',
     'exp.f3t': 'At sunset', 'exp.f3': 'The best time for a seafood soup.',
-    'rev.eyebrow': 'Reviews', 'rev.title': 'What our guests mention most', 'rev.google': 'Google rating',
+    'rev.eyebrow': 'Reviews', 'rev.title': 'What our guests mention most', 'rev.google': 'Rating from our guests',
     'rev.c1t': 'The food', 'rev.c1': 'Delicious, with the seafood soups and fried fish as favorites.',
     'rev.c2t': 'Cocktails and cold drinks', 'rev.c2': 'Seafood cocktails and an ice-cold drink for the port’s heat.',
     'rev.c3t': 'Views and coastal vibe', 'rev.c3': 'Beautiful sea views and the feel of the boardwalk.',
@@ -78,6 +82,7 @@
   $$('[data-i18n]').forEach(el => { ES[el.dataset.i18n] = el.textContent; });
   $$('[data-i18n-aria]').forEach(el => { ES[el.dataset.i18nAria] = el.getAttribute('aria-label'); });
   $$('[data-i18n-ph]').forEach(el => { ES[el.dataset.i18nPh] = el.getAttribute('placeholder'); });
+  $$('[data-i18n-alt]').forEach(el => { ES[el.dataset.i18nAlt] = el.getAttribute('alt'); });
 
   let lang = 'es';
   try { const saved = localStorage.getItem('cdp-lang'); if (saved === 'en' || saved === 'es') lang = saved; } catch (e) {}
@@ -88,6 +93,7 @@
     $$('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
     $$('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
     $$('[data-i18n-ph]').forEach(el => { el.setAttribute('placeholder', t(el.dataset.i18nPh)); });
+    $$('[data-i18n-alt]').forEach(el => { el.setAttribute('alt', t(el.dataset.i18nAlt)); });
     document.title = UI[lang].titleDoc;
     renderMenu();
     fillPeople();
@@ -444,8 +450,16 @@
   ['cname', 'notes'].forEach(id => $('#' + id).addEventListener('input', renderOrder));
 
   /* ---------------- Resumen + mensaje ---------------- */
-  const list = $('#orderList'), empty = $('#orderEmpty'), totals = $('#orderTotals');
-  const preview = $('#preview'), pre = $('#msgPreview'), send = $('#sendBtn');
+  const ticket = $('#ticket'), send = $('#sendBtn');
+  const TK = {
+    es: { order: 'Orden para el restaurante', empty: 'Aún no hay platillos. Toque + en el menú y aparecerán aquí.',
+          sub: 'Subtotal', tip: 'Propina (10%)', total: 'Total aprox.', people: 'Personas', arrival: 'Llegada',
+          name: 'Nombre', notes: 'Indicaciones', none: '—', thanks: '¡Gracias por su preferencia!', place: 'Malecón · Puerto de La Libertad' },
+    en: { order: 'Order for the restaurant', empty: 'No dishes yet. Tap + on the menu and they will show up here.',
+          sub: 'Subtotal', tip: 'Tip (10%)', total: 'Approx. total', people: 'People', arrival: 'Arrival',
+          name: 'Name', notes: 'Notes', none: '—', thanks: 'Thank you for choosing us!', place: 'Boardwalk · Puerto de La Libertad' }
+  };
+  let prevKeys = null;
   const bar = $('#orderbar');
 
   const MSG = {
@@ -492,8 +506,8 @@
     const nm = $('#cname').value.trim();
     if (nm) L.push(`🙋 ${w.name}: ${nm}`);
     const notes = $('#notes').value.trim();
-    if (notes) L.push(`📝 ${w.notes}: ${notes}`);
-    if (lang === 'en' && l === 'es') L.push('🌐 El cliente habla inglés.');
+    if (notes) L.push(`${w.notes}: ${notes}`);
+    if (lang === 'en' && l === 'es') L.push('El cliente habla inglés.');
     L.push('');
     L.push(w.from);
     return L.join('\n');
@@ -503,20 +517,50 @@
     const keys = Object.keys(cart).filter(k => cart[k] > 0);
     const count = keys.reduce((s, k) => s + cart[k], 0);
     const sub = keys.reduce((s, k) => s + index[k].price * cart[k], 0);
-    list.innerHTML = keys.map(k => `<li><span class="q">${cart[k]}×</span><span class="n">${esc(lineName(k))}</span><span class="p">${money(index[k].price * cart[k])}</span></li>`).join('');
-    empty.hidden = keys.length > 0;
-    totals.hidden = !keys.length;
-    $('#tSub').textContent = money(sub);
-    $('#tTip').textContent = money(sub * 0.1);
-    $('#tTotal').textContent = money(sub * 1.1);
+    const w = TK[lang];
+    const now = new Date();
+    const date = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
+    const nm = $('#cname').value.trim(), notes = $('#notes').value.trim();
+    const row = (icon, label, val) => `<li><svg aria-hidden="true"><use href="#${icon}"/></svg><span>${label}</span><b>${esc(val || w.none)}</b></li>`;
+    ticket.innerHTML = `
+      <div class="tk-head">
+        <img src="img/barco-96.webp" width="44" height="44" alt="">
+        <p class="tk-brand">Ceviches del Pacífico</p>
+        <p class="tk-place">${w.place}</p>
+      </div>
+      <p class="tk-meta"><span>${w.order}</span><span>${date} · ${fmtTime(now.getHours() * 60 + now.getMinutes())}</span></p>
+      ${keys.length ? `<ul class="tk-items">${keys.map(k => `<li data-k="${esc(k)}"><span class="tk-q">${cart[k]}×</span><span class="tk-n">${esc(lineName(k))}</span><span class="tk-p">${money(index[k].price * cart[k])}</span></li>`).join('')}</ul>`
+                    : `<p class="tk-empty">${w.empty}</p>`}
+      <dl class="tk-tot">
+        <div><dt>${w.sub}</dt><dd>${money(sub)}</dd></div>
+        <div><dt>${w.tip}</dt><dd>${money(sub * 0.1)}</dd></div>
+        <div class="tk-total"><dt>${w.total}</dt><dd>${money(sub * 1.1)}</dd></div>
+      </dl>
+      <ul class="tk-info">
+        ${row('i-user', w.people, peopleText(lang))}
+        ${row('i-clock', w.arrival, arrivalText(lang))}
+        ${row('i-raise', w.name, nm)}
+        ${notes ? row('i-note', w.notes, notes) : ''}
+      </ul>
+      <p class="tk-thanks">${w.thanks}</p>
+      ${lang === 'en' ? '<p class="tk-note">The restaurant receives this order in Spanish.</p>' : ''}
+      <div class="tk-code" aria-hidden="true"></div>`;
+    ticket.classList.toggle('is-empty', !keys.length);
+    // Impresión: el ticket sale de la ranura al agregar el primer platillo;
+    // cada platillo nuevo se resalta un momento.
+    if (prevKeys) {
+      if (keys.length && !prevKeys.length) {
+        ticket.classList.remove('is-printing'); void ticket.offsetWidth; ticket.classList.add('is-printing');
+      }
+      keys.filter(k => !prevKeys.includes(k) || false).forEach(k => {
+        const li = ticket.querySelector(`li[data-k="${CSS.escape(k)}"]`); if (li) li.classList.add('is-new');
+      });
+    }
+    prevKeys = keys;
     if (keys.length) {
-      const msg = buildMessage(keys, sub, 'es');
-      pre.textContent = lang === 'es' ? msg : buildMessage(keys, sub, lang);
-      preview.hidden = false;
-      send.href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+      send.href = `https://wa.me/${WA}?text=${encodeURIComponent(buildMessage(keys, sub, 'es'))}`;
       send.removeAttribute('aria-disabled');
     } else {
-      preview.hidden = true;
       send.href = `https://wa.me/${WA}`;
       send.setAttribute('aria-disabled', 'true');
     }
@@ -524,6 +568,7 @@
     $('#obTotal').textContent = money(sub);
     updateBar();
   }
+  ticket.addEventListener('animationend', e => { if (e.target === ticket) ticket.classList.remove('is-printing'); });
 
   /* Barra de orden: visible con platillos, oculta cuando el resumen está en pantalla */
   let orderVisible = false;
@@ -625,17 +670,11 @@
      la página ya cargó y se transmite mientras se reproduce (faststart).
      Con ahorro de datos, red 2G o movimiento reducido queda el póster. */
   const video = $('#heroVideo');
-  const playBtn = $('#heroPlay');
   if (video) {
-    // Siempre se reproduce solo (silenciado, en loop). El botón permite pausarlo.
-    const auto = true;
-    let loaded = false, visible = true, userPaused = !auto;
-    const label = () => {
-      const playing = !video.paused;
-      playBtn.classList.toggle('is-playing', playing);
-      playBtn.setAttribute('aria-label', lang === 'en' ? (playing ? 'Pause video' : 'Play video') : (playing ? 'Pausar video' : 'Reproducir video'));
-    };
-    const load = () => {
+    // Siempre se reproduce solo (silenciado, en loop) y se pausa fuera de pantalla para ahorrar batería.
+    let loaded = false, visible = true;
+    const play = () => { const pr = video.play(); if (pr) pr.catch(() => {}); };
+    const start = () => {
       if (loaded) return;
       loaded = true;
       // Celular: versión de 540 px (3.5 MB). Computadora: 720 px (6.6 MB).
@@ -643,33 +682,75 @@
       $$('source[data-src]', video).forEach(el => { el.setAttribute('src', (movil && el.dataset.srcMovil) || el.dataset.src); });
       video.preload = 'auto';
       video.load();
+      if (visible) play();
     };
-    const play = () => { const pr = video.play(); if (pr) pr.catch(() => { userPaused = true; label(); }); };
-    video.addEventListener('play', label);
-    video.addEventListener('pause', label);
-    playBtn.hidden = false;
-    label();
-    playBtn.addEventListener('click', () => {
-      if (video.paused) { userPaused = false; load(); play(); }
-      else { userPaused = true; video.pause(); }
-    });
-    $('#langBtn').addEventListener('click', label);
-    if (auto) {
-      const start = () => { load(); if (visible && !userPaused) play(); };
-      const idle = window.requestIdleCallback || (fn => setTimeout(fn, 600));
-      if (document.readyState === 'complete') idle(start); else window.addEventListener('load', () => idle(start), { once: true });
-    }
+    const idle = window.requestIdleCallback || (fn => setTimeout(fn, 600));
+    if (document.readyState === 'complete') idle(start); else window.addEventListener('load', () => idle(start), { once: true });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([e]) => {
         visible = e.isIntersecting;
         if (!loaded) return;
-        if (visible && !userPaused) play(); else video.pause();
+        if (visible) play(); else video.pause();
       }, { threshold: 0.1 }).observe(video);
     }
     document.addEventListener('visibilitychange', () => {
       if (!loaded) return;
-      if (document.hidden) video.pause(); else if (visible && !userPaused) play();
+      if (document.hidden) video.pause(); else if (visible) play();
     });
+  }
+
+  /* Computadora: la tarjeta de la orden queda fija. Si es más alta que la pantalla,
+     se fija por abajo para que el ticket y el botón de envío sigan a la vista. */
+  const orderEl = $('#orden');
+  const stick = () => {
+    const header = $('.top').offsetHeight;
+    const top = Math.min(header + 16, window.innerHeight - orderEl.offsetHeight - 16);
+    orderEl.style.setProperty('--stick-top', `${top}px`);
+  };
+  if ('ResizeObserver' in window) new ResizeObserver(stick).observe(orderEl);
+  window.addEventListener('resize', stick);
+  stick();
+
+  /* ---------------- Aparición al hacer scroll ---------------- */
+  $$('[data-reveal-group]').forEach(g => [...g.children].forEach((c, i) => {
+    c.setAttribute('data-reveal', '');
+    c.style.setProperty('--d', `${i * 90}ms`);
+  }));
+  if (!reduce.matches && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('reveal-on');
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+    $$('[data-reveal]').forEach(el => io.observe(el));
+  }
+
+  /* ---------------- Parallax ----------------
+     Solo transform (sin reflujo), un cálculo por cuadro y nada con "reducir movimiento". */
+  const px = $$('[data-parallax]');
+  if (px.length) {
+    let tick = false;
+    const run = () => {
+      tick = false;
+      const vh = window.innerHeight;
+      if (reduce.matches) { px.forEach(el => el.style.removeProperty('--py')); return; }
+      px.forEach(el => {
+        const box = el.parentElement.getBoundingClientRect();
+        if (box.bottom < -100 || box.top > vh + 100) return;
+        // Decoraciones: se miden desde su propio centro (quedan en su sitio cuando están a media pantalla).
+        const center = el.classList.contains('deco') ? box.top + el.offsetTop + el.offsetHeight / 2 : box.top + box.height / 2;
+        let y = -(center - vh / 2) * parseFloat(el.dataset.parallax);
+        if (el.tagName === 'IMG' && !el.classList.contains('deco')) {
+          const room = box.height * 0.06; // la foto va escalada 1.12: 6% de margen por lado
+          y = Math.max(-room, Math.min(room, y));
+        }
+        el.style.setProperty('--py', `${y.toFixed(1)}px`);
+      });
+    };
+    const req = () => { if (!tick) { tick = true; requestAnimationFrame(run); } };
+    window.addEventListener('scroll', req, { passive: true });
+    window.addEventListener('resize', req);
+    if (reduce.addEventListener) reduce.addEventListener('change', req);
+    run();
   }
 
   applyLang();
