@@ -585,8 +585,15 @@ html[lang="es"] .lang__opt[data-l="es"], html[lang="en"] .lang__opt[data-l="en"]
 .zt-slot--r { justify-self: start; }
 .et-ico { height: auto; max-width: none; pointer-events: none; }
 .et-ico--wheel { width: clamp(46px, 12vw, 74px); transform-origin: 50% 95%; animation: etRock 5.4s ease-in-out infinite alternate; }
+.et-ico--sun { width: clamp(44px, 11.5vw, 68px); animation: etRock 6.2s ease-in-out infinite alternate; }
+.et-ico--fish { width: clamp(48px, 12.5vw, 80px); animation: etSwim 4.2s ease-in-out infinite alternate; }
 .et-ico--cocktail { width: clamp(42px, 11vw, 66px); transform-origin: 50% 95%; animation: etSwim 4.6s ease-in-out infinite alternate; }
-@media (min-width: 1024px) { .exp__head, .zone__head { gap: 32px; } }
+@media (min-width: 1024px) {
+  .exp__head, .zone__head { display: flex; justify-content: center; gap: 28px; }
+  .exp__head .zt-slot, .zone__head .zt-slot { flex: 0 0 80px; min-width: 0; display: flex; }
+  .zt-slot--l { justify-content: flex-end; }
+  .exp__head .h2, .zone__title { flex: 0 1 auto; min-width: 0; }
+}
 @keyframes etRock { from { translate: 0 3px; rotate: -1.5deg; } to { translate: 0 -5px; rotate: 1.5deg; } }
 @keyframes etSwim { from { translate: 0 3px; rotate: 2deg; } to { translate: 0 -5px; rotate: -2deg; } }
 .exp .lead { color: var(--on-navy-muted); margin: 16px 0 0; }
@@ -707,8 +714,7 @@ html[lang="es"] .lang__opt[data-l="es"], html[lang="en"] .lang__opt[data-l="en"]
 .hrow__now.is-open::before { background: #3BD16F; box-shadow: 0 0 0 0 rgba(59, 209, 111, .6); animation: pulse 2s ease-out infinite; }
 .hrow__now.is-closed::before { background: #F06024; }
 @keyframes pulse { to { box-shadow: 0 0 0 9px rgba(59, 209, 111, 0); } }
-.hrow.today { background: var(--navy); color: #fff; box-shadow: 0 18px 30px -22px rgba(17, 29, 54, .8); }
-.hrow.today::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; border-radius: 18px 0 0 18px; background: #3BD16F; }
+.hrow.today { background: var(--navy); color: #fff; box-shadow: inset 6px 0 0 #3BD16F, 0 18px 30px -22px rgba(17, 29, 54, .8); }
 .hrow.today { padding-left: 18px; }
 @media (max-width: 379px) { .hrow__time { font-size: 18px; } .hrow dt { font-size: 15px; } }
 .hrow.today::after {

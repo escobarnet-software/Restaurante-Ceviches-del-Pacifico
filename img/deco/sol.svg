@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Sol original, colores alegres para fondo oscuro; los rayos giran despacio -->
+  <style>
+    .r { transform-origin: 60px 60px; animation: g 40s linear infinite; }
+    @keyframes g { to { transform: rotate(360deg); } }
+  </style>
+  <defs>
+    <radialGradient id="disco" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#FFF1A8"/><stop offset=".55" stop-color="#FFC93C"/><stop offset="1" stop-color="#FF8A2A"/></radialGradient>
+  </defs>
+  <g class="r" stroke-linecap="round">
+    <g stroke="#FFB52E" stroke-width="7">
+      <path d="M60 6 V22"/><path d="M60 98 V114"/><path d="M6 60 H22"/><path d="M98 60 H114"/>
+    </g>
+    <g stroke="#FF7A3D" stroke-width="6">
+      <path d="M21.8 21.8 L32.4 32.4"/><path d="M87.6 87.6 L98.2 98.2"/><path d="M98.2 21.8 L87.6 32.4"/><path d="M32.4 87.6 L21.8 98.2"/>
+    </g>
+  </g>
+  <circle cx="60" cy="60" r="30" fill="url(#disco)" stroke="#FFF6D6" stroke-width="3"/>
+  <!-- carita sencilla -->
+  <circle cx="50" cy="56" r="3.2" fill="#B5451B"/><circle cx="70" cy="56" r="3.2" fill="#B5451B"/>
+  <path d="M49 67 Q60 76 71 67" fill="none" stroke="#B5451B" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="44" cy="65" r="3.5" fill="#FF7A3D" opacity=".55"/><circle cx="76" cy="65" r="3.5" fill="#FF7A3D" opacity=".55"/>
+</svg>
