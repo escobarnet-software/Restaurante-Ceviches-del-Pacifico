@@ -978,3 +978,8 @@ html[lang="es"] .lang__opt[data-l="es"], html[lang="en"] .lang__opt[data-l="en"]
   .btn:active, .stepper button:active, .wa-fab:active, .rating:active { transform: none; }
   .ph img, .cat__photos img { transition: none; }
 }
+
+/* Dirección del footer: enlace a Waze */
+.foot__waze { color: inherit; text-decoration: underline; text-decoration-color: rgba(255,255,255,.35); text-underline-offset: 4px; transition: color .2s, text-decoration-color .2s; }
+@media (hover: hover) { .foot__waze:hover { color: #fff; text-decoration-color: #33CCFF; } }
+.foot__waze:focus-visible { outline: 2px solid #33CCFF; outline-offset: 3px; border-radius: 4px; }
