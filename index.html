@@ -65,6 +65,7 @@
   <div class="wrap top__row">
     <a class="brand" href="#inicio" aria-label="Ceviches del Pacífico, inicio">
       <img src="img/barco-96.webp" width="40" height="40" alt="">
+      <span class="brand__name" aria-hidden="true">Ceviches<br>del Pacífico</span>
     </a>
     <nav class="nav" aria-label="Principal">
       <a href="#menu" data-i18n="nav.menu">Menú</a>
@@ -119,8 +120,8 @@
         <p class="hero__sub" data-enter="3" data-i18n="hero.sub">Todo el sabor del Pacífico</p>
         <div class="hero__actions" data-enter="4">
           <a class="btn btn--primary btn--lg" href="#menu">
+            <svg class="ico ico--fish" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fish"/></svg>
             <span data-i18n="hero.cta">Ver el menú</span>
-            <svg class="ico ico--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           <a class="btn btn--line btn--lg" href="#ubicacion">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg>
@@ -159,8 +160,6 @@
       </div>
 
       <div class="acc" id="acc"><!-- categorías desde js/menu-data.js --></div>
-
-      <p class="tipnote" data-i18n="menu.tip">Precios en dólares. Más 10% de propina.</p>
 
       <!-- RESUMEN DE ORDEN: datos + ticket impreso -->
       <div class="order" id="orden" aria-labelledby="order-title">
@@ -208,19 +207,25 @@
     <img class="deco deco--e2" src="img/deco/abanicos.svg" width="290" height="120" alt="" aria-hidden="true" data-parallax="0.08">
     <div class="wrap">
       <div class="exp__head">
-        <h2 id="exp-title" class="h2" data-reveal data-i18n="exp.title">La experiencia: el malecón, el atardecer y el Pacífico enfrente</h2>
-        <p class="lead" data-i18n="exp.lead">Estamos en el complejo turístico del Malecón del Puerto de La Libertad. Brisa de mar, el muelle a la vista y una mesa para toda la familia.</p>
+        <h2 id="exp-title" class="h2" data-reveal data-i18n="exp.title">Ceviches del Pacífico, frente al mar</h2>
+        <p class="lead" data-i18n="exp.lead">Nuestro restaurante está en el complejo turístico del Malecón del Puerto de La Libertad: mesas con vista al Pacífico, ceviches recién preparados y un equipo listo para atenderle.</p>
       </div>
       <div class="exp__grid">
-        <figure class="ph ph--a" data-reveal><img data-parallax="0.08" src="img/fotos/muelle-atardecer-960.webp" srcset="img/fotos/muelle-atardecer-500.webp 500w, img/fotos/muelle-atardecer-960.webp 960w, img/fotos/muelle-atardecer.webp 1600w" sizes="(max-width: 700px) 92vw, 50vw" width="1600" height="1062" loading="lazy" decoding="async" alt="Atardecer frente al muelle de La Libertad"></figure>
-        <figure class="ph ph--b" data-reveal style="--d:120ms"><img data-parallax="0.06" src="img/fotos/malecon-palmeras-960.webp" srcset="img/fotos/malecon-palmeras-960.webp 960w, img/fotos/malecon-palmeras.webp 1600w" sizes="(max-width: 700px) 70vw, 40vw" width="960" height="720" loading="lazy" decoding="async" alt="Paseo del malecón con palmeras junto al mar"></figure>
-        <figure class="ph ph--c" data-reveal style="--d:200ms"><img data-parallax="0.06" src="img/fotos/atardecer-960.webp" srcset="img/fotos/atardecer-960.webp 960w, img/fotos/atardecer.webp 1280w" sizes="(max-width: 700px) 70vw, 40vw" width="960" height="640" loading="lazy" decoding="async" alt="El sol se oculta sobre la costa de La Libertad"></figure>
+        <figure class="ph ph--a" data-reveal><img data-parallax="0.06" src="img/negocio/fachada.webp" srcset="img/negocio/fachada-480.webp 480w, img/negocio/fachada.webp 720w" sizes="(max-width: 700px) 92vw, 50vw" width="720" height="404" loading="lazy" decoding="async" alt="Fachada del Restaurante Ceviches del Pacífico en el malecón" data-i18n-alt="exp.a1"></figure>
+        <figure class="ph ph--b" data-reveal style="--d:100ms"><img data-parallax="0.06" src="img/negocio/ceviche-mesa.webp" srcset="img/negocio/ceviche-mesa-480.webp 480w, img/negocio/ceviche-mesa.webp 720w" sizes="(max-width: 700px) 92vw, 50vw" width="720" height="404" loading="lazy" decoding="async" alt="Ceviche de camarón servido junto a la carta del restaurante" data-i18n-alt="exp.a2"></figure>
+        <figure class="ph ph--c" data-reveal style="--d:160ms"><img data-parallax="0.06" src="img/negocio/equipo.webp" srcset="img/negocio/equipo-480.webp 480w, img/negocio/equipo.webp 720w" sizes="(max-width: 700px) 92vw, 50vw" width="720" height="404" loading="lazy" decoding="async" alt="Nuestro equipo en el salón del restaurante" data-i18n-alt="exp.a3"></figure>
+        <figure class="ph ph--d" data-reveal style="--d:220ms"><img data-parallax="0.06" src="img/negocio/vista-terraza.webp" srcset="img/negocio/vista-terraza-480.webp 480w, img/negocio/vista-terraza.webp 720w" sizes="(max-width: 700px) 92vw, 50vw" width="720" height="404" loading="lazy" decoding="async" alt="Vista al mar desde las mesas del restaurante" data-i18n-alt="exp.a4"></figure>
       </div>
-      <ul class="exp__facts" data-reveal-group>
-        <li><b data-i18n="exp.f1t">Vista al mar</b><span data-i18n="exp.f1">El muelle y la playa a unos pasos.</span></li>
-        <li><b data-i18n="exp.f2t">Para la familia</b><span data-i18n="exp.f2">Mesas para el grupo completo.</span></li>
-        <li><b data-i18n="exp.f3t">Al atardecer</b><span data-i18n="exp.f3">La mejor hora para una mariscada.</span></li>
-      </ul>
+      <div class="zone">
+        <h3 class="zone__title" data-reveal data-i18n="exp.zoneT">El malecón y sus alrededores</h3>
+        <p class="zone__lead" data-reveal data-i18n="exp.zoneL">Al salir, el Puerto de La Libertad le queda a pocos pasos.</p>
+        <ul class="zone__grid" data-reveal-group>
+          <li class="zcard"><div class="zcard__img"><img data-parallax="0.05" src="img/negocio/sunset-park.webp" srcset="img/negocio/sunset-park-480.webp 480w, img/negocio/sunset-park.webp 720w" sizes="(max-width: 700px) 92vw, 25vw" width="720" height="404" loading="lazy" decoding="async" alt="Sunset Park y su rueda de Chicago junto al malecón" data-i18n-alt="exp.z1a"></div><b data-i18n="exp.z1t">Sunset Park</b><span data-i18n="exp.z1">A un costado del restaurante, con su rueda de Chicago frente al mar.</span></li>
+          <li class="zcard"><div class="zcard__img"><img data-parallax="0.05" src="img/fotos/muelle-atardecer-500.webp" srcset="img/fotos/muelle-atardecer-500.webp 500w, img/fotos/muelle-atardecer-960.webp 960w" sizes="(max-width: 700px) 92vw, 25vw" width="960" height="637" loading="lazy" decoding="async" alt="El muelle del Puerto de La Libertad al atardecer" data-i18n-alt="exp.z2a"></div><b data-i18n="exp.z2t">El muelle</b><span data-i18n="exp.z2">El muelle del puerto, ícono de La Libertad, a la vista desde el malecón.</span></li>
+          <li class="zcard"><div class="zcard__img"><img data-parallax="0.05" src="img/fotos/malecon-palmeras-960.webp" srcset="img/fotos/malecon-palmeras-960.webp 960w" sizes="(max-width: 700px) 92vw, 25vw" width="960" height="720" loading="lazy" decoding="async" alt="Paseo del malecón con palmeras junto al mar" data-i18n-alt="exp.z3a"></div><b data-i18n="exp.z3t">El malecón</b><span data-i18n="exp.z3">Un paseo junto al mar con palmeras, bancas y brisa del Pacífico.</span></li>
+          <li class="zcard"><div class="zcard__img"><img data-parallax="0.05" src="img/fotos/atardecer-960.webp" srcset="img/fotos/atardecer-960.webp 960w" sizes="(max-width: 700px) 92vw, 25vw" width="960" height="640" loading="lazy" decoding="async" alt="El sol se oculta sobre la costa de La Libertad" data-i18n-alt="exp.z4a"></div><b data-i18n="exp.z4t">El atardecer</b><span data-i18n="exp.z4">El sol se oculta sobre el Pacífico: la mejor hora para una mariscada.</span></li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -296,6 +301,12 @@
             <a class="btn btn--map btn--waze" href="https://waze.com/ul?ll=13.486762%2C-89.320453&amp;navigate=yes" target="_blank" rel="noopener">
               <span class="ico-badge" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-waze"/></svg></span>Waze
             </a>
+            <a class="btn btn--map btn--apple" href="https://maps.apple.com/?q=Restaurante%20Ceviches%20del%20Pac%C3%ADfico&amp;ll=13.486762,-89.320453" target="_blank" rel="noopener">
+              <span class="ico-badge" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-amaps"/></svg></span>Apple Maps
+            </a>
+            <a class="btn btn--map btn--uber" href="https://m.uber.com/ul/?action=setPickup&amp;pickup=my_location&amp;dropoff%5Blatitude%5D=13.486762&amp;dropoff%5Blongitude%5D=-89.320453&amp;dropoff%5Bnickname%5D=Restaurante%20Ceviches%20del%20Pac%C3%ADfico" target="_blank" rel="noopener">
+              <span class="ico-badge" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-uber"/></svg></span>Uber
+            </a>
           </div>
           <h3 class="visit__h3"><svg class="visit__ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg><span data-i18n="visit.hours">Horario</span></h3>
           <dl class="hours" id="hours">
@@ -304,8 +315,8 @@
           </dl>
         </div>
         <figure class="postal" data-reveal style="--d:120ms">
-          <div class="postal__img"><img src="img/deco/puerto.svg" width="600" height="440" alt="Ilustración del muelle del Puerto de La Libertad al atardecer" data-i18n-alt="visit.postalAlt" loading="lazy" data-parallax="0.05"></div>
-          <figcaption><span class="postal__stamp" aria-hidden="true"><img src="img/barco-96.webp" width="40" height="40" alt=""></span><span><b data-i18n="visit.postal">Puerto de La Libertad</b><span>El Salvador</span></span></figcaption>
+          <div class="postal__img"><img src="img/negocio/postal-restaurante.webp" srcset="img/negocio/postal-restaurante-400.webp 400w, img/negocio/postal-restaurante.webp 551w" sizes="(max-width: 1023px) 92vw, 45vw" width="551" height="404" alt="Restaurante Ceviches del Pacífico en el Malecón del Puerto de La Libertad, junto a la rueda de Sunset Park" data-i18n-alt="visit.postalAlt" loading="lazy" decoding="async" data-parallax="0.05"></div>
+          <figcaption><span class="postal__stamp" aria-hidden="true"><img src="img/barco-96.webp" width="40" height="40" alt=""></span><span><b>Ceviches del Pacífico</b><span data-i18n="visit.postal">Malecón del Puerto de La Libertad · junto a Sunset Park</span></span></figcaption>
         </figure>
       </div>
     </div>
@@ -333,12 +344,12 @@
     <div class="foot__cta">
       <p class="foot__cta-t" data-i18n="foot.ctaT">¿Listo para ordenar?</p>
       <p class="foot__cta-s" data-i18n="foot.ctaS">Arme su orden en el menú y envíela por WhatsApp.</p>
-      <a class="btn btn--primary" href="#menu"><span data-i18n="hero.cta">Ver el menú</span></a>
+      <a class="btn btn--primary" href="#menu"><svg class="ico ico--fish" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fish"/></svg><span data-i18n="hero.cta">Ver el menú</span></a>
       <a class="btn btn--wa" href="https://wa.me/50379093817" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="foot.wa">Escribir por WhatsApp</span></a>
     </div>
   </div>
   <div class="wrap foot__legal">
-    <p class="credits"><span data-i18n="foot.credits">Fotos del malecón:</span> Ayaita, Efegé y ElmerGuevara, vía Wikimedia Commons (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>). <span data-i18n="foot.dishes">Fotos de platillos: Ceviches del Pacífico.</span></p>
+    <p class="credits"><span data-i18n="foot.credits">Fotos del malecón:</span> Ayaita, Efegé y ElmerGuevara, vía Wikimedia Commons (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>). <span data-i18n="foot.dishes">Fotos y video del restaurante y sus platillos: Ceviches del Pacífico.</span></p>
     <p class="solavs" data-i18n="foot.solavs">Vista previa preparada por Solavs</p>
   </div>
 </footer>
@@ -368,6 +379,9 @@
     <symbol id="i-ig" viewBox="0 0 48 48"><defs><radialGradient id="igg" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect x="4" y="4" width="40" height="40" rx="11" fill="url(#igg)"/><rect x="13" y="13" width="22" height="22" rx="6.5" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="5.5" fill="none" stroke="#fff" stroke-width="3"/><circle cx="31.3" cy="16.7" r="1.7" fill="#fff"/></symbol>
     <symbol id="i-tt" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="11" fill="#111"/><path fill="#25F4EE" d="M30.4 12.5c.6 2.9 2.6 4.9 5.5 5.2v3.9a9.6 9.6 0 0 1-5.5-1.8v8.3a7.7 7.7 0 1 1-7.7-7.7h.9v4.1a3.6 3.6 0 1 0 2.7 3.5V12.5z" transform="translate(-1.2 -.8)"/><path fill="#FE2C55" d="M30.4 12.5c.6 2.9 2.6 4.9 5.5 5.2v3.9a9.6 9.6 0 0 1-5.5-1.8v8.3a7.7 7.7 0 1 1-7.7-7.7h.9v4.1a3.6 3.6 0 1 0 2.7 3.5V12.5z" transform="translate(1.2 .8)"/><path fill="#fff" d="M30.4 12.5c.6 2.9 2.6 4.9 5.5 5.2v3.9a9.6 9.6 0 0 1-5.5-1.8v8.3a7.7 7.7 0 1 1-7.7-7.7h.9v4.1a3.6 3.6 0 1 0 2.7 3.5V12.5z"/></symbol>
     <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g><rect x="7" y="13" width="3" height="3" rx=".8" fill="#CC0C0C"/></symbol>
+    <symbol id="i-fish" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12c2.6-3.9 5.9-5.8 9.8-5.8 3 0 5.4 1.4 7.2 3.6L22 7.5v9l-2.5-2.3c-1.8 2.2-4.2 3.6-7.2 3.6-3.9 0-7.2-1.9-9.8-5.8Z"/><path d="M14.5 8.5c-1 2.3-1 4.7 0 7"/></g><circle cx="7.6" cy="11.2" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-amaps" viewBox="0 0 48 48"><defs><linearGradient id="amg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ED957"/><stop offset="1" stop-color="#2FB14C"/></linearGradient></defs><rect x="4" y="4" width="40" height="40" rx="10" fill="url(#amg)"/><path d="M4 30 30 4h8L4 38Z" fill="#F6D33C"/><path d="M18 44 44 18v8L26 44Z" fill="#fff" opacity=".85"/><path d="M24 13l9 21-9-4.6-9 4.6Z" fill="#0A7AFF" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-uber" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="10" fill="#000"/><path d="M14 16v9.5a5 5 0 0 0 10 0V16M28 16v16M34 16v16" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></symbol>
     <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 13.9c1.6.7 2.7 2.4 3 5.1"/></g></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
     <symbol id="i-raise" viewBox="0 0 24 24"><path d="M8 12.5V5.6a1.4 1.4 0 0 1 2.8 0V11m0-.5V4.2a1.4 1.4 0 0 1 2.8 0V11m0-.4V5.4a1.4 1.4 0 0 1 2.8 0v7.4c0 4.3-2.6 7.2-6.2 7.2-2.4 0-4-1.3-5.4-3.8l-1.7-3a1.4 1.4 0 0 1 2.3-1.6l1.4 1.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>

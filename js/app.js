@@ -30,7 +30,7 @@
     'order.title': 'Your order',
     'order.lead': 'Fill in your details and check the ticket before sending it.',
     'order.ticketAria': 'Your order ticket',
-    'visit.postal': 'Puerto de La Libertad', 'visit.postalAlt': 'Illustration of the Puerto de La Libertad pier at sunset',
+    'visit.postal': 'Puerto de La Libertad boardwalk · next to Sunset Park', 'visit.postalAlt': 'Ceviches del Pacífico restaurant on the Puerto de La Libertad boardwalk, next to the Sunset Park Ferris wheel',
     'foot.ctaT': 'Ready to order?', 'foot.ctaS': 'Build your order from the menu and send it on WhatsApp.', 'foot.wa': 'Message us on WhatsApp',
     'order.empty': 'No dishes yet. Tap + on any dish in the menu.',
     'order.subtotal': 'Subtotal', 'order.tip': 'Tip (10%)', 'order.total': 'Approximate total',
@@ -42,8 +42,15 @@
     'order.send': 'Send my order to Ceviches del Pacífico',
     'order.fine': 'WhatsApp will open with your message ready. You choose when to send it.',
     'exp.eyebrow': 'The experience',
-    'exp.title': 'The experience: the boardwalk, the sunset and the Pacific in front of you',
-    'exp.lead': 'We are in the tourist complex of the Puerto de La Libertad boardwalk. Sea breeze, the pier in view and a table for the whole family.',
+    'exp.title': 'Ceviches del Pacífico, right by the sea',
+    'exp.lead': 'Our restaurant is in the tourist complex of the Puerto de La Libertad boardwalk: tables with a view of the Pacific, freshly made ceviches and a team ready to serve you.',
+    'exp.a1': 'Front of Restaurante Ceviches del Pacífico on the boardwalk', 'exp.a2': 'Shrimp ceviche served next to the restaurant menu',
+    'exp.a3': 'Our team in the restaurant dining room', 'exp.a4': 'Sea view from the restaurant tables',
+    'exp.zoneT': 'The boardwalk and its surroundings', 'exp.zoneL': 'Step outside and the Puerto de La Libertad is just a few steps away.',
+    'exp.z1t': 'Sunset Park', 'exp.z1': 'Right next to the restaurant, with its Ferris wheel facing the sea.', 'exp.z1a': 'Sunset Park and its Ferris wheel by the boardwalk',
+    'exp.z2t': 'The pier', 'exp.z2': 'The port pier, an icon of La Libertad, in view from the boardwalk.', 'exp.z2a': 'The Puerto de La Libertad pier at sunset',
+    'exp.z3t': 'The boardwalk', 'exp.z3': 'A seaside walk with palm trees, benches and the Pacific breeze.', 'exp.z3a': 'Boardwalk with palm trees by the sea',
+    'exp.z4t': 'The sunset', 'exp.z4': 'The sun sets over the Pacific: the best time for a seafood soup.', 'exp.z4a': 'The sun setting over the La Libertad coast',
     'exp.f1t': 'Sea view', 'exp.f1': 'The pier and the beach a few steps away.',
     'exp.f2t': 'For the family', 'exp.f2': 'Tables for the whole group.',
     'exp.f3t': 'At sunset', 'exp.f3': 'The best time for a seafood soup.',
@@ -60,7 +67,7 @@
     'visit.addr': 'Tourist complex of the Puerto de La Libertad boardwalk, El Salvador.',
     'visit.hours': 'Hours', 'visit.wk': 'Monday to Friday', 'visit.we': 'Saturday and Sunday', 'visit.wa': 'WhatsApp',
     'foot.where': 'Next to Sunset Park. In Puerto de La Libertad.',
-    'foot.credits': 'Boardwalk photos:', 'foot.dishes': 'Dish photos: Ceviches del Pacífico.',
+    'foot.credits': 'Boardwalk photos:', 'foot.dishes': 'Restaurant and dish photos and video: Ceviches del Pacífico.',
     'foot.solavs': 'Preview prepared by Solavs',
     'bar.label': 'View my order',
     'fab.aria': 'Message Ceviches del Pacífico on WhatsApp'
@@ -430,7 +437,7 @@
     const suf = lang === 'en' ? (h < 12 ? 'a.m.' : 'p.m.') : (h < 12 ? 'a. m.' : 'p. m.');
     return `${h12}:${String(m).padStart(2, '0')} ${suf}`;
   }
-  let arrivalVal = 'asap';
+  let arrivalVal = '';
   function fillArrival() {
     const now = new Date();
     const nowMin = now.getHours() * 60 + now.getMinutes();
@@ -438,13 +445,13 @@
     let label = UI[lang].today;
     let start = Math.max(OPEN(day), Math.ceil((nowMin + 30) / 30) * 30);
     if (start > LAST) { day = (day + 1) % 7; label = UI[lang].tomorrow; start = OPEN(day); }
-    const opts = [`<option value="asap">${UI[lang].asap}</option>`];
+    const opts = [];
     for (let m = start; m <= LAST; m += 30) {
       const txt = `${label} · ${fmtTime(m)}`;
       opts.push(`<option value="${label === UI[lang].today ? 't' : 'm'}${m}">${txt}</option>`);
     }
     arrival.innerHTML = opts.join('');
-    if ([...arrival.options].some(o => o.value === arrivalVal)) arrival.value = arrivalVal; else arrivalVal = arrival.value = 'asap';
+    if ([...arrival.options].some(o => o.value === arrivalVal)) arrival.value = arrivalVal; else arrivalVal = arrival.value = arrival.options[0].value;
   }
   arrival.addEventListener('change', () => { arrivalVal = arrival.value; renderOrder(); });
   ['cname', 'notes'].forEach(id => $('#' + id).addEventListener('input', renderOrder));
@@ -474,7 +481,6 @@
   };
   function arrivalText(l) {
     const w = MSG[l];
-    if (arrivalVal === 'asap') return w.asap;
     const day = arrivalVal[0] === 't' ? w.today : w.tomorrow;
     const min = parseInt(arrivalVal.slice(1), 10);
     const h = Math.floor(min / 60), m = min % 60;
@@ -538,7 +544,7 @@
       </dl>
       <ul class="tk-info">
         ${row('i-user', w.people, peopleText(lang))}
-        ${row('i-clock', w.arrival, arrivalText(lang))}
+        ${row('i-clock', w.arrival, arrival.selectedIndex >= 0 ? arrival.options[arrival.selectedIndex].textContent : '')}
         ${row('i-raise', w.name, nm)}
         ${notes ? row('i-note', w.notes, notes) : ''}
       </ul>
