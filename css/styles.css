@@ -264,8 +264,8 @@ html[lang="es"] .lang__opt[data-l="es"], html[lang="en"] .lang__opt[data-l="en"]
   text-transform: uppercase; color: var(--ink);
   text-wrap: balance;
 }
-.hero__place { margin: 0 0 12px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 16px; color: var(--blue); }
-.hero__place::before { content: ""; width: 12px; height: 14px; background: var(--sail); clip-path: polygon(0 100%, 100% 100%, 100% 0); }
+.hero__place { margin: 12px 0 0; display: inline-flex; align-items: center; gap: 10px; font: 800 clamp(20px, 5.6vw, 28px)/1 var(--font-display); font-stretch: 85%; letter-spacing: .2em; margin-right: -.2em; text-transform: uppercase; color: var(--blue); }
+.hero__place::before { content: ""; width: 16px; height: 18px; flex: none; background: var(--sail); clip-path: polygon(0 100%, 100% 100%, 100% 0); }
 .hero__sub { margin: 12px 0 0; font: 600 clamp(20px, 5.4vw, 26px)/1.25 var(--font-text); color: var(--red); max-width: 26em; }
 .hero__actions { margin-top: 24px; display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; }
 .hero__actions .btn { width: 100%; max-width: 360px; }
