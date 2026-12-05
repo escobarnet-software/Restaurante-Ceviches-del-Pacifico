@@ -830,66 +830,6 @@
     go();
   }
 
-  /* Rueda y cóctel: al inicio flotan a los lados del título "Ceviches del Pacífico,
-     frente al mar"; al deslizar bajan meciéndose (en zigzag) hasta quedar junto a
-     "El malecón y sus alrededores". Siempre activos. */
-  const trav = $$('[data-travel]');
-  const fromTitle = $('#exp-title');
-  if (trav.length && fromTitle) {
-    let t4 = false;
-    const easeIO = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    const textBox = el => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };
-    const tr = () => {
-      t4 = false;
-      const vh = window.innerHeight, vw = window.innerWidth, sy = window.scrollY;
-      const f = textBox(fromTitle);
-      const fTop = f.top + sy;
-      trav.forEach(el => {
-        const slot = el.parentElement.getBoundingClientRect();
-        const sTop = slot.top + sy;
-        const dir = +el.dataset.travel;           // -1 izquierda (rueda), 1 derecha (cóctel)
-        const gap = vw < 1024 ? 10 : 28;
-        let startX = dir < 0 ? f.left - gap - slot.width : f.right + gap;
-        startX = Math.max(6, Math.min(vw - slot.width - 6, startX));
-        const startY = fTop + f.height / 2 - slot.height / 2;
-        const dx0 = startX - slot.left, dy0 = startY - sTop;
-        const begin = fTop - vh * 0.35, end = sTop - vh * 0.45;
-        const p = Math.max(0, Math.min(1, (sy - begin) / Math.max(1, end - begin)));
-        const e = easeIO(p), r = 1 - e, bump = Math.sin(p * Math.PI);
-        // flotan: sin vaivén lateral, solo un leve sube-baja mientras viajan
-        const bob = Math.sin(p * Math.PI * 3) * 6 * bump;
-        const rot = Math.sin(p * Math.PI) * 2 * dir;
-        el._t = [dx0 * r, dy0 * r + bob, rot];
-        if (!el._c) el._c = el._t.slice();
-      });
-      if (!glide) glide = requestAnimationFrame(step4);
-    };
-    // las posiciones siguen al desliz con retardo para que el movimiento sea lento y suave
-    let glide = 0;
-    const step4 = () => {
-      glide = 0;
-      let moving = false;
-      trav.forEach(el => {
-        if (!el._t) return;
-        for (let i = 0; i < 3; i++) {
-          const d = el._t[i] - el._c[i];
-          el._c[i] = Math.abs(d) < 0.05 ? el._t[i] : el._c[i] + d * 0.06;
-          if (el._c[i] !== el._t[i]) moving = true;
-        }
-        el.style.setProperty('--fx', `${el._c[0].toFixed(2)}px`);
-        el.style.setProperty('--fy', `${el._c[1].toFixed(2)}px`);
-        el.style.setProperty('--fr', `${el._c[2].toFixed(2)}deg`);
-      });
-      if (moving) glide = requestAnimationFrame(step4);
-    };
-    const rt = () => { if (!t4) { t4 = true; requestAnimationFrame(tr); } };
-    window.addEventListener('scroll', rt, { passive: true });
-    window.addEventListener('resize', rt);
-    window.addEventListener('load', rt);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(rt);
-    tr();
-  }
-
   const px = $$('[data-parallax]');
   if (px.length) {
     let tick = false;
