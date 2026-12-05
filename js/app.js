@@ -20,7 +20,7 @@
     'hero.videoAria': 'Aerial view of the Puerto de La Libertad boardwalk',
     'hero.title': 'Ceviches del Pacífico',
     'hero.sub': 'All the flavor of the Pacific',
-    'hero.cta': 'See the menu', 'hero.hours': 'See opening hours',
+    'hero.cta': 'See the menu', 'hero.hours': 'See schedules',
     'rating.aria': '4.5 out of 5 stars from our guests',
     'menu.eyebrow': 'Our menu', 'menu.title': 'Menu',
     'ask.q': 'Would you like to order?',
@@ -753,21 +753,35 @@
       const r = 1 - ease(p);                       // lo que falta por recorrer
       const y = -r * D;
       let x;
-      if (kind === 'fish') x = dir * r * W * 0.7 + Math.sin(r * Math.PI * 3.2) * W * r;
-      else x = dir * r * W * 0.5 + (2 / Math.PI) * Math.asin(Math.sin(r * Math.PI * 2.5)) * W * 0.8 * r;
+      // ligeramente hacia el centro al salir, para no cortarse en el borde de la pantalla
+      if (kind === 'fish') x = -dir * r * W * 0.35 + Math.sin(r * Math.PI * 3) * W * 0.8 * r;
+      else x = -dir * r * W * 0.35 + (2 / Math.PI) * Math.asin(Math.sin(r * Math.PI * 2)) * W * 0.8 * r;
       return [x, y];
     };
     const go = () => {
       t2 = false;
       // Siempre activo (como el video): el cliente pidió verlo aunque el equipo tenga "reducir movimiento"
       const vh = window.innerHeight, vw = window.innerWidth;
-      const D = Math.min(460, vh * 0.55);
+      // Punto de salida: el borde superior de la foto de la portada (teléfono)
+      // o la parte baja de la portada (computadora). Así se ven desde el inicio.
+      const photo = $('.hero__photo'), hero = $('.hero');
+      const start = photo && photo.offsetHeight
+        ? photo.getBoundingClientRect().top + window.scrollY + 26
+        : hero.getBoundingClientRect().bottom + window.scrollY - 190;
+      // que se vean completos al abrir la página, sin tocar los botones de la portada
+      const acts = $('.hero__actions');
+      const actsBottom = acts ? acts.getBoundingClientRect().bottom + window.scrollY : 0;
+      const startTop = Math.min(start, Math.max(actsBottom + 14, vh - 86));
       const W = Math.min(64, vw * 0.1);
       swim.forEach(el => {
         const box = el.parentElement.getBoundingClientRect();
-        if (box.top > vh + D || box.bottom < -60) return;
+        const rest = box.top + window.scrollY;     // lugar final, junto a "Menú"
+        const D = Math.max(0, rest - startTop);
+        if (box.bottom < -60) return;
         // p = 0 cuando el título entra por abajo; 1 cuando llega al 40 % de la pantalla
-        const p = Math.max(0, Math.min(1, (vh - box.top) / (vh * 0.6)));
+        // p = 0 arriba del todo; 1 cuando "Menú" llega al 40 % de la pantalla
+        const end = Math.max(1, rest - vh * 0.4);
+        const p = Math.max(0, Math.min(1, window.scrollY / end));
         const dir = +el.dataset.swim;              // -1 pez (izquierda), 1 barco (derecha)
         const kind = dir < 0 ? 'fish' : 'boat';
         const [x, y] = path(kind, dir, p, D, W);
@@ -788,8 +802,6 @@
         el.style.setProperty('--sy', `${y.toFixed(1)}px`);
         el.style.setProperty('--sr', `${rot.toFixed(1)}deg`);
         el.style.setProperty('--sf', r < 0.02 ? 1 : flip);
-        // aparecen ya sobre la foto (no encima de los botones de la portada)
-        el.style.opacity = Math.max(0, Math.min(1, (p - 0.06) / 0.1)).toFixed(2);
       });
     };
     const rq = () => { if (!t2) { t2 = true; requestAnimationFrame(go); } };
