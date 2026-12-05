@@ -568,6 +568,8 @@ html[lang="es"] .lang__opt[data-l="es"], html[lang="en"] .lang__opt[data-l="en"]
 /* ---------- La experiencia ---------- */
 .exp { position: relative; background: var(--navy) var(--waves-navy); color: var(--on-navy); padding: 72px 0; overflow: hidden; }
 .exp::after { content: ""; position: absolute; width: 300px; height: 300px; left: -90px; bottom: -80px; background: var(--curl) no-repeat center / contain; filter: invert(1); opacity: .07; pointer-events: none; }
+.exp__head { text-align: center; }
+.exp__head .h2 { margin-inline: auto; text-wrap: balance; }
 .exp .lead { color: var(--on-navy-muted); margin: 16px 0 0; }
 .exp__grid { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .ph { overflow: hidden; border-radius: var(--r-m); background: var(--navy-2); }
