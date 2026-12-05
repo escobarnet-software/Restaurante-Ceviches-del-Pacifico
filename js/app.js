@@ -43,14 +43,13 @@
     'order.fine': 'WhatsApp will open with your message ready. You choose when to send it.',
     'exp.eyebrow': 'The experience',
     'exp.title': 'Ceviches del Pacífico, right by the sea',
-    'exp.lead': 'Our restaurant is in the tourist complex of the Puerto de La Libertad boardwalk: tables with a view of the Pacific, freshly made ceviches and a team ready to serve you.',
-    'exp.a1': 'Front of Restaurante Ceviches del Pacífico on the boardwalk', 'exp.a2': 'Shrimp ceviche served next to the restaurant menu',
-    'exp.a3': 'Our team in the restaurant dining room', 'exp.a4': 'Sea view from the restaurant tables',
+    'exp.a1': 'Shrimp ceviche served in front of the restaurant menu', 'exp.a2': 'Seafood rice plate with shrimp and salad',
+    'exp.a3': 'Our team holding the menu in front of the restaurant sign', 'exp.a4': 'The Puerto de La Libertad boardwalk with the Sunset Park Ferris wheel, palm trees and the sea',
     'exp.zoneT': 'The boardwalk and its surroundings', 'exp.zoneL': 'Step outside and the Puerto de La Libertad is just a few steps away.',
     'exp.z1t': 'Sunset Park', 'exp.z1': 'Right next to the restaurant, with its Ferris wheel facing the sea.', 'exp.z1a': 'Sunset Park and its Ferris wheel by the boardwalk',
-    'exp.z2t': 'The pier', 'exp.z2': 'The port pier, an icon of La Libertad, in view from the boardwalk.', 'exp.z2a': 'The Puerto de La Libertad pier at sunset',
-    'exp.z3t': 'The boardwalk', 'exp.z3': 'A seaside walk with palm trees, benches and the Pacific breeze.', 'exp.z3a': 'Boardwalk with palm trees by the sea',
-    'exp.z4t': 'The sunset', 'exp.z4': 'The sun sets over the Pacific: the best time for a seafood soup.', 'exp.z4a': 'The sun setting over the La Libertad coast',
+    'exp.z2t': 'The pier', 'exp.z2': 'The port pier, an icon of La Libertad, in view from the boardwalk.', 'exp.z2a': 'Colorful fishing boat on the Puerto de La Libertad pier',
+    'exp.z3t': 'The boardwalk', 'exp.z3': 'A seaside walk with palm trees, benches and the Pacific breeze.', 'exp.z3a': 'The renovated Puerto de La Libertad boardwalk, with palm trees, people strolling and the pier in the background',
+    'exp.z4t': 'The sunset', 'exp.z4': 'The sun sets over the Pacific: the best time for a seafood soup.', 'exp.z4a': 'Orange and pink sunset sky over the Puerto de La Libertad pier',
     'exp.f1t': 'Sea view', 'exp.f1': 'The pier and the beach a few steps away.',
     'exp.f2t': 'For the family', 'exp.f2': 'Tables for the whole group.',
     'exp.f3t': 'At sunset', 'exp.f3': 'The best time for a seafood soup.',
@@ -67,7 +66,7 @@
     'visit.addr': 'Tourist complex of the Puerto de La Libertad boardwalk, El Salvador.',
     'visit.hours': 'Hours', 'visit.wk': 'Monday to Friday', 'visit.we': 'Saturday and Sunday', 'visit.wa': 'WhatsApp',
     'foot.where': 'Next to Sunset Park. In Puerto de La Libertad.',
-    'foot.credits': 'Boardwalk photos:', 'foot.dishes': 'Restaurant and dish photos and video: Ceviches del Pacífico.',
+    'foot.credits': 'Port photos:', 'foot.hVisit': 'Visit us', 'foot.hContact': 'Contact', 'foot.dishes': 'Restaurant and dish photos and video: Ceviches del Pacífico.',
     'foot.solavs': 'Preview prepared by Solavs',
     'bar.label': 'View my order',
     'fab.aria': 'Message Ceviches del Pacífico on WhatsApp'
@@ -445,13 +444,13 @@
     let label = UI[lang].today;
     let start = Math.max(OPEN(day), Math.ceil((nowMin + 30) / 30) * 30);
     if (start > LAST) { day = (day + 1) % 7; label = UI[lang].tomorrow; start = OPEN(day); }
-    const opts = [];
+    const opts = [`<option value="">${UI[lang].choose}</option>`];
     for (let m = start; m <= LAST; m += 30) {
       const txt = `${label} · ${fmtTime(m)}`;
       opts.push(`<option value="${label === UI[lang].today ? 't' : 'm'}${m}">${txt}</option>`);
     }
     arrival.innerHTML = opts.join('');
-    if ([...arrival.options].some(o => o.value === arrivalVal)) arrival.value = arrivalVal; else arrivalVal = arrival.value = arrival.options[0].value;
+    if ([...arrival.options].some(o => o.value === arrivalVal)) arrival.value = arrivalVal; else arrivalVal = arrival.value = '';
   }
   arrival.addEventListener('change', () => { arrivalVal = arrival.value; renderOrder(); });
   ['cname', 'notes'].forEach(id => $('#' + id).addEventListener('input', renderOrder));
@@ -481,6 +480,7 @@
   };
   function arrivalText(l) {
     const w = MSG[l];
+    if (!arrivalVal) return '';
     const day = arrivalVal[0] === 't' ? w.today : w.tomorrow;
     const min = parseInt(arrivalVal.slice(1), 10);
     const h = Math.floor(min / 60), m = min % 60;
@@ -508,7 +508,7 @@
     L.push(`${w.total}: ${money(sub + tip)}`);
     L.push('');
     if (peopleText(l)) L.push(`👥 ${w.people}: ${peopleText(l)}`);
-    L.push(`🕐 ${w.arrival}: ${arrivalText(l)}`);
+    if (arrivalVal) L.push(`🕐 ${w.arrival}: ${arrivalText(l)}`);
     const nm = $('#cname').value.trim();
     if (nm) L.push(`🙋 ${w.name}: ${nm}`);
     const notes = $('#notes').value.trim();
@@ -544,7 +544,7 @@
       </dl>
       <ul class="tk-info">
         ${row('i-user', w.people, peopleText(lang))}
-        ${row('i-clock', w.arrival, arrival.selectedIndex >= 0 ? arrival.options[arrival.selectedIndex].textContent : '')}
+        ${row('i-clock', w.arrival, arrivalVal && arrival.selectedIndex > 0 ? arrival.options[arrival.selectedIndex].textContent : '')}
         ${row('i-raise', w.name, nm)}
         ${notes ? row('i-note', w.notes, notes) : ''}
       </ul>
@@ -601,12 +601,26 @@
 
   /* ---------------- Horario: hoy ---------------- */
   function markToday() {
-    const d = new Date().getDay();
+    const now = new Date(), d = now.getDay(), min = now.getHours() * 60 + now.getMinutes();
+    const CLOSE = 20 * 60;
+    const L = lang === 'en' ? ['S', 'M', 'T', 'W', 'T', 'F', 'S'] : ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
+    const N = lang === 'en'
+      ? { open: 'Open now · closes at 8 p.m.', soon: o => `Opens today at ${o}`, closed: 'Closed now · see you tomorrow' }
+      : { open: 'Abierto ahora · cierra a las 8 p. m.', soon: o => `Abre hoy a las ${o}`, closed: 'Cerrado ahora · le esperamos mañana' };
     $$('#hours > div').forEach(row => {
-      const on = row.dataset.days.split(',').map(Number).includes(d);
+      const days = row.dataset.days.split(',').map(Number);
+      const on = days.includes(d);
       row.classList.toggle('today', on);
-      const dt = row.querySelector('dt');
-      if (on) dt.setAttribute('data-today', UI[lang].today); else dt.removeAttribute('data-today');
+      if (on) row.setAttribute('data-today', UI[lang].today); else row.removeAttribute('data-today');
+      row.querySelector('.wk').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(k =>
+        `<i class="${days.includes(k) ? 'on' : ''}${k === d && on ? ' is-today' : ''}">${L[k]}</i>`).join('');
+      const st = row.querySelector('.hrow__now');
+      const open = +row.dataset.open;
+      st.className = 'hrow__now';
+      if (!on) { st.textContent = ''; return; }
+      if (min >= open && min < CLOSE) { st.textContent = N.open; st.classList.add('is-open'); }
+      else if (min < open) { st.textContent = N.soon(fmtTime(open)); }
+      else { st.textContent = N.closed; st.classList.add('is-closed'); }
     });
   }
 
@@ -705,18 +719,6 @@
     });
   }
 
-  /* Computadora: la tarjeta de la orden queda fija. Si es más alta que la pantalla,
-     se fija por abajo para que el ticket y el botón de envío sigan a la vista. */
-  const orderEl = $('#orden');
-  const stick = () => {
-    const header = $('.top').offsetHeight;
-    const top = Math.min(header + 16, window.innerHeight - orderEl.offsetHeight - 16);
-    orderEl.style.setProperty('--stick-top', `${top}px`);
-  };
-  if ('ResizeObserver' in window) new ResizeObserver(stick).observe(orderEl);
-  window.addEventListener('resize', stick);
-  stick();
-
   /* ---------------- Aparición al hacer scroll ---------------- */
   $$('[data-reveal-group]').forEach(g => [...g.children].forEach((c, i) => {
     c.setAttribute('data-reveal', '');
@@ -745,7 +747,7 @@
         // Decoraciones: se miden desde su propio centro (quedan en su sitio cuando están a media pantalla).
         const center = el.classList.contains('deco') ? box.top + el.offsetTop + el.offsetHeight / 2 : box.top + box.height / 2;
         let y = -(center - vh / 2) * parseFloat(el.dataset.parallax);
-        if (el.tagName === 'IMG' && !el.classList.contains('deco')) {
+        if (el.tagName === 'IMG' && !el.classList.contains('deco') && !el.classList.contains('mt-ico')) {
           const room = box.height * 0.06; // la foto va escalada 1.12: 6% de margen por lado
           y = Math.max(-room, Math.min(room, y));
         }

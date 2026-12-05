@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 100">
+  <!-- Barquito original inspirado en el velero del logo -->
+  <defs><linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E01A"/><stop offset=".55" stop-color="#F4A21C"/><stop offset="1" stop-color="#F06024"/></linearGradient></defs>
+  <path d="M55 6 V72" stroke="#111D36" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M55 6 L74 12 L55 18 Z" fill="#CC0C0C"/>
+  <path d="M59 14 L98 66 H59 Z" fill="url(#v)" stroke="#111D36" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M51 22 L18 66 H51 Z" fill="url(#v)" stroke="#111D36" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M8 72 H102 L90 90 H20 Z" fill="#780C18" stroke="#111D36" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M14 79 H96" stroke="#183078" stroke-width="5"/>
+  <path d="M4 96 q8 -5 16 0 t16 0 t16 0 t16 0 t16 0 t16 0" fill="none" stroke="#183078" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+</svg>
