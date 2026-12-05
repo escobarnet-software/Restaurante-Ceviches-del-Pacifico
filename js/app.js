@@ -830,6 +830,30 @@
     go();
   }
 
+  /* Barquito y pescadito junto al título de La experiencia: además de mecerse,
+     suben/bajan y se inclinan un poco según el desliz (siempre activos). */
+  const floats = $$('[data-float]');
+  if (floats.length) {
+    let t3 = false;
+    const fl = () => {
+      t3 = false;
+      const vh = window.innerHeight;
+      floats.forEach(el => {
+        const box = el.parentElement.getBoundingClientRect();
+        if (box.bottom < -100 || box.top > vh + 100) return;
+        const k = Math.max(-1, Math.min(1, ((box.top + box.height / 2) - vh / 2) / (vh / 2)));
+        const dir = +el.dataset.float;
+        el.style.setProperty('--fy', `${(k * 14 * dir).toFixed(1)}px`);
+        el.style.setProperty('--fx', `${(-k * 8 * dir).toFixed(1)}px`);
+        el.style.setProperty('--fr', `${(k * 8).toFixed(1)}deg`);
+      });
+    };
+    const rf = () => { if (!t3) { t3 = true; requestAnimationFrame(fl); } };
+    window.addEventListener('scroll', rf, { passive: true });
+    window.addEventListener('resize', rf);
+    fl();
+  }
+
   const px = $$('[data-parallax]');
   if (px.length) {
     let tick = false;

@@ -575,8 +575,19 @@ html[lang="es"] .lang__opt[data-l="es"], html[lang="en"] .lang__opt[data-l="en"]
 /* ---------- La experiencia ---------- */
 .exp { position: relative; background: var(--navy) var(--waves-navy); color: var(--on-navy); padding: 72px 0; overflow: hidden; }
 .exp::after { content: ""; position: absolute; width: 300px; height: 300px; left: -90px; bottom: -80px; background: var(--curl) no-repeat center / contain; filter: invert(1); opacity: .07; pointer-events: none; }
-.exp__head { text-align: center; }
+.exp__head { text-align: center; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: clamp(8px, 3vw, 32px); }
 .exp__head .h2 { margin-inline: auto; text-wrap: balance; }
+.et-ico--boat { justify-self: end; }
+.et-ico--fish { justify-self: start; }
+.exp__head .h2 { max-width: min(17ch, 100%); }
+@media (min-width: 1024px) { .exp__head .h2 { max-width: none; } }
+/* Barquito y pescadito anclados al título: se mecen siempre y siguen un poco el desliz */
+.et-ico { height: auto; max-width: none; pointer-events: none; will-change: transform;
+  transform: translate3d(var(--fx, 0px), var(--fy, 0px), 0) rotate(var(--fr, 0deg)); }
+.et-ico--boat { width: clamp(42px, 11vw, 92px); transform-origin: 50% 85%; animation: etRock 3.6s ease-in-out infinite alternate; }
+.et-ico--fish { width: clamp(46px, 12vw, 100px); animation: etSwim 2.8s ease-in-out infinite alternate; }
+@keyframes etRock { from { rotate: -7deg; translate: 0 3px; } to { rotate: 7deg; translate: 0 -4px; } }
+@keyframes etSwim { 0% { translate: 6px 0; rotate: 4deg; } 50% { translate: -2px -5px; rotate: -3deg; } 100% { translate: -8px 2px; rotate: 5deg; } }
 .exp .lead { color: var(--on-navy-muted); margin: 16px 0 0; }
 .exp__grid { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .ph { overflow: hidden; border-radius: var(--r-m); background: var(--navy-2); }
@@ -588,6 +599,7 @@ html[lang="es"] .lang__opt[data-l="es"], html[lang="en"] .lang__opt[data-l="en"]
 .zone { margin-top: 56px; }
 .zone__title { margin: 0; font: 800 clamp(28px, 7vw, 44px)/1 var(--font-display); font-stretch: 75%; text-transform: uppercase; color: var(--gold); }
 .zone__lead { margin: 10px 0 0; color: var(--on-navy-muted); font-size: 17px; }
+@media (max-width: 1023px) { .zone__title, .zone__lead { text-align: center; text-wrap: balance; } }
 .zone__grid { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 14px; }
 .zcard { display: grid; gap: 4px; padding: 10px 10px 18px; border-radius: var(--r-m); background: rgba(244, 239, 231, .06); box-shadow: inset 0 0 0 1px rgba(244, 239, 231, .12); }
 .zcard__img { overflow: hidden; border-radius: 12px; aspect-ratio: 16 / 10; margin-bottom: 10px; background: var(--navy-2); }
@@ -826,7 +838,7 @@ html[lang="es"] .lang__opt[data-l="es"], html[lang="en"] .lang__opt[data-l="en"]
   .dish__opts { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; }
   .opt { flex: 1 1 240px; }
   .order__card { padding: 34px 32px 28px; }
-  .exp__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 230px 230px; gap: 24px; }
+  .exp__grid { margin-top: 64px; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 230px 230px; gap: 24px; }
   .ph--a { grid-column: 1 / span 7; grid-row: 1 / span 2; aspect-ratio: auto; min-height: 460px; border-top-left-radius: 200px; }
   .ph--b { grid-column: 8 / span 5; grid-row: 1; aspect-ratio: auto; }
   .ph--c { grid-column: 8 / span 5; grid-row: 2; aspect-ratio: auto; }
@@ -874,7 +886,15 @@ html[lang="es"] .lang__opt[data-l="es"], html[lang="en"] .lang__opt[data-l="en"]
   .exp, .rev, .visit { padding: 104px 0; }
   .rev__top { grid-template-columns: 1fr auto; align-items: end; }
   .rev__grid { grid-template-columns: repeat(4, 1fr); }
-  .zone__grid { grid-template-columns: repeat(4, 1fr); }
+  .zone__grid { grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 36px; }
+  /* El malecón y sus alrededores: más grande en computadora */
+  .zone { margin-top: 96px; }
+  .zone__title { font-size: clamp(48px, 4.4vw, 64px); }
+  .zone__lead { font-size: 20px; margin-top: 14px; }
+  .zcard { padding: 14px 14px 24px; gap: 8px; border-radius: 22px; }
+  .zcard__img { aspect-ratio: 4 / 3.6; border-radius: 16px; margin-bottom: 12px; }
+  .zcard b { font-size: 30px; padding: 0 8px; }
+  .zcard span { font-size: 17px; padding: 0 8px; }
   /* Menú: mismo orden que en teléfono (pregunta, carta, orden), con más aire */
   .menu__wrap { max-width: calc(980px + var(--gutter) * 2); }
   .menu__layout { margin-top: 40px; }
