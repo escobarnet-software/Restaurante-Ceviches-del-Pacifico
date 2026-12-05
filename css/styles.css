@@ -480,8 +480,10 @@ html[lang="es"] .lang__opt[data-l="es"], html[lang="en"] .lang__opt[data-l="en"]
 .stepper button svg { width: 18px; height: 18px; }
 .stepper button:active { transform: scale(.88); }
 .stepper .plus { background: var(--red); color: #fff; }
-@media (hover: hover) and (pointer: fine) { .stepper .plus:hover { background: var(--red-d); } .stepper .minus:hover { background: rgba(17,29,54,.06); } }
-.stepper .minus:disabled { opacity: .3; pointer-events: none; }
+/* menos: azul marino del casco del logo, pareja del rojo */
+.stepper .minus { background: var(--navy); color: #fff; }
+@media (hover: hover) and (pointer: fine) { .stepper .plus:hover { background: var(--red-d); } .stepper .minus:hover { background: #1F2E52; } }
+.stepper .minus:disabled { background: rgba(17, 29, 54, .1); color: rgba(17, 29, 54, .4); pointer-events: none; }
 .stepper output { min-width: 32px; text-align: center; font: 800 18px/1 var(--font-display); font-variant-numeric: tabular-nums; }
 .stepper output.bump { animation: bump 220ms var(--ease-out); }
 @keyframes bump { 40% { transform: scale(1.25); } }
