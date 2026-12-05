@@ -43,7 +43,7 @@
     'order.fine': 'WhatsApp will open with your message ready. You choose when to send it.',
     'exp.eyebrow': 'The experience',
     'exp.title': 'Ceviches del Pacífico, right by the sea',
-    'exp.a1': 'Shrimp ceviche served in front of the restaurant menu', 'exp.a2': 'Seafood rice plate with shrimp and salad',
+    'exp.a1': 'Orange and pink sunset sky over the Puerto de La Libertad pier', 'exp.a2': 'Shrimp ceviche served in front of the restaurant menu',
     'exp.a3': 'Our team holding the menu in front of the restaurant sign', 'exp.a4': 'The Puerto de La Libertad boardwalk with the Sunset Park Ferris wheel, palm trees and the sea',
     'exp.zoneT': 'The boardwalk and its surroundings', 'exp.zoneL': 'Step outside and the Puerto de La Libertad is just a few steps away.',
     'exp.z1t': 'Sunset Park', 'exp.z1': 'Right next to the restaurant, with its Ferris wheel facing the sea.', 'exp.z1a': 'Sunset Park and its Ferris wheel by the boardwalk',
