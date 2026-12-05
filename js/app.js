@@ -45,7 +45,7 @@
     'exp.title': 'Ceviches del Pacífico, right by the sea',
     'exp.a1': 'Orange and pink sunset sky over the Puerto de La Libertad pier', 'exp.a2': 'Shrimp ceviche served in front of the restaurant menu',
     'exp.a3': 'Our team holding the menu in front of the restaurant sign', 'exp.a4': 'The Puerto de La Libertad boardwalk with the Sunset Park Ferris wheel, palm trees and the sea',
-    'exp.zoneT': 'The boardwalk and its surroundings', 'exp.zoneL': 'Step outside and the Puerto de La Libertad is just a few steps away.',
+    'exp.zoneT': 'The boardwalk and its surroundings',
     'exp.z1t': 'Sunset Park', 'exp.z1': 'Right next to the restaurant, with its Ferris wheel facing the sea.', 'exp.z1a': 'Sunset Park and its Ferris wheel by the boardwalk',
     'exp.z2t': 'The pier', 'exp.z2': 'The port pier, an icon of La Libertad, in view from the boardwalk.', 'exp.z2a': 'Colorful fishing boat on the Puerto de La Libertad pier',
     'exp.z3t': 'The boardwalk', 'exp.z3': 'A seaside walk with palm trees, benches and the Pacific breeze.', 'exp.z3a': 'The renovated Puerto de La Libertad boardwalk, with palm trees, people strolling and the pier in the background',
@@ -830,28 +830,45 @@
     go();
   }
 
-  /* Barquito y pescadito junto al título de La experiencia: además de mecerse,
-     suben/bajan y se inclinan un poco según el desliz (siempre activos). */
-  const floats = $$('[data-float]');
-  if (floats.length) {
-    let t3 = false;
-    const fl = () => {
-      t3 = false;
-      const vh = window.innerHeight;
-      floats.forEach(el => {
-        const box = el.parentElement.getBoundingClientRect();
-        if (box.bottom < -100 || box.top > vh + 100) return;
-        const k = Math.max(-1, Math.min(1, ((box.top + box.height / 2) - vh / 2) / (vh / 2)));
-        const dir = +el.dataset.float;
-        el.style.setProperty('--fy', `${(k * 14 * dir).toFixed(1)}px`);
-        el.style.setProperty('--fx', `${(-k * 8 * dir).toFixed(1)}px`);
-        el.style.setProperty('--fr', `${(k * 8).toFixed(1)}deg`);
+  /* Rueda y cóctel: al inicio flotan a los lados del título "Ceviches del Pacífico,
+     frente al mar"; al deslizar bajan meciéndose (en zigzag) hasta quedar junto a
+     "El malecón y sus alrededores". Siempre activos. */
+  const trav = $$('[data-travel]');
+  const fromTitle = $('#exp-title');
+  if (trav.length && fromTitle) {
+    let t4 = false;
+    const easeIO = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const textBox = el => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };
+    const tr = () => {
+      t4 = false;
+      const vh = window.innerHeight, vw = window.innerWidth, sy = window.scrollY;
+      const f = textBox(fromTitle);
+      const fTop = f.top + sy;
+      trav.forEach(el => {
+        const slot = el.parentElement.getBoundingClientRect();
+        const sTop = slot.top + sy;
+        const dir = +el.dataset.travel;           // -1 izquierda (rueda), 1 derecha (cóctel)
+        const gap = vw < 1024 ? 10 : 28;
+        let startX = dir < 0 ? f.left - gap - slot.width : f.right + gap;
+        startX = Math.max(6, Math.min(vw - slot.width - 6, startX));
+        const startY = fTop + f.height / 2 - slot.height / 2;
+        const dx0 = startX - slot.left, dy0 = startY - sTop;
+        const begin = fTop - vh * 0.35, end = sTop - vh * 0.45;
+        const p = Math.max(0, Math.min(1, (sy - begin) / Math.max(1, end - begin)));
+        const e = easeIO(p), r = 1 - e, bump = Math.sin(p * Math.PI);
+        const wig = Math.sin(p * Math.PI * 3) * Math.min(44, vw * 0.08) * bump * dir;
+        const rot = dir < 0 ? Math.sin(p * Math.PI * 4) * 12 * bump : Math.sin(p * Math.PI * 5) * 18 * bump;
+        el.style.setProperty('--fx', `${(dx0 * r + wig).toFixed(1)}px`);
+        el.style.setProperty('--fy', `${(dy0 * r).toFixed(1)}px`);
+        el.style.setProperty('--fr', `${rot.toFixed(1)}deg`);
       });
     };
-    const rf = () => { if (!t3) { t3 = true; requestAnimationFrame(fl); } };
-    window.addEventListener('scroll', rf, { passive: true });
-    window.addEventListener('resize', rf);
-    fl();
+    const rt = () => { if (!t4) { t4 = true; requestAnimationFrame(tr); } };
+    window.addEventListener('scroll', rt, { passive: true });
+    window.addEventListener('resize', rt);
+    window.addEventListener('load', rt);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(rt);
+    tr();
   }
 
   const px = $$('[data-parallax]');
