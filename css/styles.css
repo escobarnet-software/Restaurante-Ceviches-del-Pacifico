@@ -936,8 +936,7 @@ html[lang="es"] .lang__opt[data-l="es"], html[lang="en"] .lang__opt[data-l="en"]
   .csel__list, .csel__list.is-up { transform: none; transition: opacity 120ms ease; }
   .deco { animation: none; }
   [data-parallax]:not(.deco) { transform: none; }
-  .mt-ico, .foot__boat, .hrow__now.is-open::before { animation: none; }
-  .mt-ico { transform: none; }
+  .foot__boat, .hrow__now.is-open::before { animation: none; }
   .ticket.is-printing { animation: none; }
   .cat__photos figure { transition: none; }
   .csel__chev, .csel__check { transition: none; }

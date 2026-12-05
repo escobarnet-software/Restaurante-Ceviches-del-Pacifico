@@ -759,7 +759,7 @@
     };
     const go = () => {
       t2 = false;
-      if (reduce.matches) return;
+      // Siempre activo (como el video): el cliente pidió verlo aunque el equipo tenga "reducir movimiento"
       const vh = window.innerHeight, vw = window.innerWidth;
       const D = Math.min(460, vh * 0.55);
       const W = Math.min(64, vw * 0.1);
