@@ -61,7 +61,7 @@
     'promise.aria': 'Our promise',
     'promise.text': 'We look forward to welcoming you with the best service and the most delicious dishes.',
     'promise.sign': 'The Ceviches del Pacífico team',
-    'visit.eyebrow': 'Location and hours', 'visit.title': 'Location and hours',
+    'visit.eyebrow': 'Location and hours', 'visit.where': 'Next to Sunset Park, in Puerto de La Libertad', 'visit.title': 'Location and hours',
 
     'visit.addr': 'Tourist complex of the Puerto de La Libertad boardwalk, El Salvador.',
     'visit.hours': 'Hours', 'visit.wk': 'Monday to Friday', 'visit.we': 'Saturday and Sunday', 'visit.wa': 'WhatsApp',
