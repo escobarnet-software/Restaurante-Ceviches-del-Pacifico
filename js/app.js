@@ -459,10 +459,10 @@
   const ticket = $('#ticket'), send = $('#sendBtn');
   const TK = {
     es: { order: 'Orden para el restaurante', empty: 'Aún no hay platillos. Toque + en el menú y aparecerán aquí.',
-          sub: 'Subtotal', tip: 'Propina (10%)', total: 'Total aprox.', people: 'Personas', arrival: 'Llegada',
+          sub: 'Subtotal', tip: 'Propina (10%)', total: 'Total', people: 'Personas', arrival: 'Llegada',
           name: 'Nombre', notes: 'Indicaciones', none: '—', thanks: '¡Gracias por su preferencia!', place: 'Malecón · Puerto de La Libertad' },
     en: { order: 'Order for the restaurant', empty: 'No dishes yet. Tap + on the menu and they will show up here.',
-          sub: 'Subtotal', tip: 'Tip (10%)', total: 'Approx. total', people: 'People', arrival: 'Arrival',
+          sub: 'Subtotal', tip: 'Tip (10%)', total: 'Total', people: 'People', arrival: 'Arrival',
           name: 'Name', notes: 'Notes', none: '—', thanks: 'Thank you for choosing us!', place: 'Boardwalk · Puerto de La Libertad' }
   };
   let prevKeys = null;
