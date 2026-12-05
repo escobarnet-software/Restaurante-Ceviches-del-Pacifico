@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Rueda de la fortuna original, inspirada en la de Sunset Park; gira despacio -->
+  <style>.w{transform-origin:60px 50px;animation:g 22s linear infinite}@keyframes g{to{transform:rotate(360deg)}}</style>
+  <!-- patas -->
+  <path d="M60 50 L34 112 M60 50 L86 112 M42 92 H78" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M26 113 H94" stroke="#FFD23F" stroke-width="5" stroke-linecap="round"/>
+  <g class="w">
+    <circle cx="60" cy="50" r="40" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
+    <circle cx="60" cy="50" r="32" fill="none" stroke="#27C4D9" stroke-width="2" stroke-dasharray="4 4"/>
+    <g stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"><path d="M60 50 L100.0 50.0"/><path d="M60 50 L94.6 70.0"/><path d="M60 50 L80.0 84.6"/><path d="M60 50 L60.0 90.0"/><path d="M60 50 L40.0 84.6"/><path d="M60 50 L25.4 70.0"/><path d="M60 50 L20.0 50.0"/><path d="M60 50 L25.4 30.0"/><path d="M60 50 L40.0 15.4"/><path d="M60 50 L60.0 10.0"/><path d="M60 50 L80.0 15.4"/><path d="M60 50 L94.6 30.0"/></g>
+    <circle cx="100.0" cy="50.0" r="6.2" fill="#FFD23F" stroke="#FFFFFF" stroke-width="2"/><circle cx="88.3" cy="78.3" r="6.2" fill="#2FB85A" stroke="#FFFFFF" stroke-width="2"/><circle cx="60.0" cy="90.0" r="6.2" fill="#E5321F" stroke="#FFFFFF" stroke-width="2"/><circle cx="31.7" cy="78.3" r="6.2" fill="#27C4D9" stroke="#FFFFFF" stroke-width="2"/><circle cx="20.0" cy="50.0" r="6.2" fill="#FF7A3D" stroke="#FFFFFF" stroke-width="2"/><circle cx="31.7" cy="21.7" r="6.2" fill="#3D6BFF" stroke="#FFFFFF" stroke-width="2"/><circle cx="60.0" cy="10.0" r="6.2" fill="#FF5FA2" stroke="#FFFFFF" stroke-width="2"/><circle cx="88.3" cy="21.7" r="6.2" fill="#7CD957" stroke="#FFFFFF" stroke-width="2"/>
+    <polygon points="60.0,37.0 62.3,44.5 69.2,40.8 65.5,47.7 73.0,50.0 65.5,52.3 69.2,59.2 62.3,55.5 60.0,63.0 57.7,55.5 50.8,59.2 54.5,52.3 47.0,50.0 54.5,47.7 50.8,40.8 57.7,44.5" fill="#E5321F" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="60" cy="50" r="5" fill="#3D6BFF" stroke="#FFFFFF" stroke-width="1.6"/>
+  </g>
+</svg>
