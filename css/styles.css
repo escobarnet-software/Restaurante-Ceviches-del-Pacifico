@@ -264,9 +264,10 @@ html[lang="es"] .lang__opt[data-l="es"], html[lang="en"] .lang__opt[data-l="en"]
   margin: 0;
   font-family: var(--font-display); font-weight: 800; font-stretch: 72%;
   font-size: clamp(46px, 13.5vw, 96px); line-height: .9; letter-spacing: -.01em;
-  text-transform: uppercase; color: var(--ink);
+  text-transform: uppercase; color: var(--red);
   text-wrap: balance;
 }
+.hero__kicker { margin: 0 0 6px; font: 800 clamp(26px, 7.4vw, 44px)/1 var(--font-display); font-stretch: 78%; letter-spacing: .04em; text-transform: uppercase; color: var(--blue); }
 .hero__place { margin: 12px 0 0; display: inline-flex; align-items: center; gap: 10px; font: 800 clamp(20px, 5.6vw, 28px)/1 var(--font-display); font-stretch: 85%; letter-spacing: .2em; margin-right: -.2em; text-transform: uppercase; color: var(--blue); }
 .hero__place::before { content: ""; width: 16px; height: 18px; flex: none; background: var(--sail); clip-path: polygon(0 100%, 100% 100%, 100% 0); }
 .hero__sub { margin: 12px 0 0; font: 600 clamp(20px, 5.4vw, 26px)/1.25 var(--font-text); color: var(--red); max-width: 26em; }
