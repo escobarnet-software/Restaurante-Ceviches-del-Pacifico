@@ -331,7 +331,10 @@ html[lang="es"] .lang__opt[data-l="es"], html[lang="en"] .lang__opt[data-l="en"]
 .menu__wrap { position: relative; max-width: calc(860px + var(--gutter) * 2); }
 .menu__head { text-align: center; }
 .menu__titlerow { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 4vw, 34px); }
-.mt-ico { height: auto; flex: none; pointer-events: none; transform: translate3d(0, var(--py, 0px), 0); animation: bob 6s ease-in-out infinite alternate; }
+.menu__head { overflow-x: clip; }
+/* Se mueven con el desliz, siempre hacia afuera del título: nunca lo tapan */
+.mt-ico { height: auto; flex: none; pointer-events: none; will-change: transform;
+  transform: translate3d(var(--sx, 0px), var(--sy, 0px), 0) rotate(var(--sr, 0deg)); animation: bob 6s ease-in-out infinite alternate; }
 .mt-ico--fish { width: clamp(54px, 14vw, 96px); }
 .mt-ico--boat { width: clamp(50px, 13vw, 86px); animation-delay: -3s; }
 .ornament { display: flex; align-items: center; justify-content: center; margin: 16px auto 0; width: min(280px, 70%); }
@@ -932,6 +935,7 @@ html[lang="es"] .lang__opt[data-l="es"], html[lang="en"] .lang__opt[data-l="en"]
   .deco { animation: none; }
   [data-parallax]:not(.deco) { transform: none; }
   .mt-ico, .foot__boat, .hrow__now.is-open::before { animation: none; }
+  .mt-ico { transform: none; }
   .ticket.is-printing { animation: none; }
   .cat__photos figure { transition: none; }
   .csel__chev, .csel__check { transition: none; }

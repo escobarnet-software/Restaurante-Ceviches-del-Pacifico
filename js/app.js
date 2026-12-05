@@ -734,6 +734,34 @@
 
   /* ---------------- Parallax ----------------
      Solo transform (sin reflujo), un cálculo por cuadro y nada con "reducir movimiento". */
+  /* Pescadito y barquito del título del menú: nadan/navegan con el desliz.
+     Solo se alejan del título (x hacia afuera), así nunca se sobreponen. */
+  const swim = $$('[data-swim]');
+  if (swim.length) {
+    let t2 = false;
+    const go = () => {
+      t2 = false;
+      if (reduce.matches) return;
+      const vh = window.innerHeight;
+      swim.forEach(el => {
+        const box = el.parentElement.getBoundingClientRect();
+        if (box.bottom < -50 || box.top > vh + 50) return;
+        // p: 0 cuando el título entra por abajo, 1 cuando sale por arriba
+        const p = Math.max(0, Math.min(1, (vh - box.top) / (vh + box.height)));
+        const dir = +el.dataset.swim;          // -1 pez (izquierda), 1 barco (derecha)
+        const out = Math.abs(p - 0.5) * 2;      // 0 al centro de la pantalla, 1 en los bordes
+        const reach = Math.min(56, window.innerWidth * 0.1);
+        el.style.setProperty('--sx', `${(dir * out * reach).toFixed(1)}px`);
+        el.style.setProperty('--sy', `${((0.5 - p) * 36).toFixed(1)}px`);
+        el.style.setProperty('--sr', `${(dir * (p - 0.5) * 18).toFixed(1)}deg`);
+      });
+    };
+    const rq = () => { if (!t2) { t2 = true; requestAnimationFrame(go); } };
+    window.addEventListener('scroll', rq, { passive: true });
+    window.addEventListener('resize', rq);
+    go();
+  }
+
   const px = $$('[data-parallax]');
   if (px.length) {
     let tick = false;
