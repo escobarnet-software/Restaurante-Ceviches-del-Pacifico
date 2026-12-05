@@ -591,6 +591,7 @@ html[lang="es"] .lang__opt[data-l="es"], html[lang="en"] .lang__opt[data-l="en"]
 @media (min-width: 1024px) {
   .exp__head, .zone__head { display: flex; justify-content: center; gap: 28px; }
   .exp__head .zt-slot, .zone__head .zt-slot { flex: 0 0 80px; min-width: 0; display: flex; }
+  .et-ico--sun { width: 50px; }
   .zt-slot--l { justify-content: flex-end; }
   .exp__head .h2, .zone__title { flex: 0 1 auto; min-width: 0; }
 }
