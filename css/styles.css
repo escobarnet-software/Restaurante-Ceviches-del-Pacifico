@@ -575,19 +575,18 @@ html[lang="es"] .lang__opt[data-l="es"], html[lang="en"] .lang__opt[data-l="en"]
 /* ---------- La experiencia ---------- */
 .exp { position: relative; background: var(--navy) var(--waves-navy); color: var(--on-navy); padding: 72px 0; overflow: hidden; }
 .exp::after { content: ""; position: absolute; width: 300px; height: 300px; left: -90px; bottom: -80px; background: var(--curl) no-repeat center / contain; filter: invert(1); opacity: .07; pointer-events: none; }
-.exp__head { text-align: center; }
 .exp__head .h2 { margin-inline: auto; text-wrap: balance; max-width: min(17ch, 100%); }
 @media (min-width: 1024px) { .exp__head .h2 { max-width: none; } }
 
 /* Rueda y cóctel a los lados de "El malecón y sus alrededores": flotan suave */
-.zone__head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: clamp(8px, 3vw, 32px); text-align: center; }
-.zt-slot { display: block; line-height: 0; position: relative; z-index: 3; }
+.exp__head, .zone__head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: clamp(8px, 3vw, 32px); text-align: center; }
+.zt-slot { display: block; line-height: 0; position: relative; z-index: 3; min-width: clamp(46px, 12vw, 74px); }
 .zt-slot--l { justify-self: end; }
 .zt-slot--r { justify-self: start; }
 .et-ico { height: auto; max-width: none; pointer-events: none; }
 .et-ico--wheel { width: clamp(46px, 12vw, 74px); transform-origin: 50% 95%; animation: etRock 5.4s ease-in-out infinite alternate; }
 .et-ico--cocktail { width: clamp(42px, 11vw, 66px); transform-origin: 50% 95%; animation: etSwim 4.6s ease-in-out infinite alternate; }
-@media (min-width: 1024px) { .zone__head { display: flex; justify-content: center; gap: 32px; } .zone__title { flex: 0 1 auto; } }
+@media (min-width: 1024px) { .exp__head, .zone__head { gap: 32px; } }
 @keyframes etRock { from { translate: 0 3px; rotate: -1.5deg; } to { translate: 0 -5px; rotate: 1.5deg; } }
 @keyframes etSwim { from { translate: 0 3px; rotate: 2deg; } to { translate: 0 -5px; rotate: -2deg; } }
 .exp .lead { color: var(--on-navy-muted); margin: 16px 0 0; }
