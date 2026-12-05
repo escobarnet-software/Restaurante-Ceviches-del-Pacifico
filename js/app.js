@@ -13,7 +13,7 @@
   /* ---------------- Idioma ---------------- */
   const EN = {
     'skip': 'Skip to menu',
-    'nav.menu': 'Menu', 'nav.exp': 'The experience', 'nav.reviews': 'Reviews', 'nav.visit': 'Location',
+    'nav.menu': 'Menu', 'nav.exp': 'The experience', 'nav.reviews': 'Reviews', 'nav.visit': 'Location', 'nav.home': 'Go to the top',
     'lang.aria': 'Cambiar idioma a español',
     'drawer.open': 'Open menu', 'drawer.close': 'Close menu', 'drawer.wa': 'Message us on WhatsApp',
     'hero.eyebrow': 'Puerto de La Libertad boardwalk',
@@ -664,6 +664,14 @@
     if (restore && lastFocus) lastFocus.focus({ preventScroll: true });
   }
   menuBtn.addEventListener('click', openDrawer);
+  // Logo del menú lateral: cierra y vuelve al inicio (el encabezado es fijo, así que el ancla sola no desplaza)
+  $('.drawer__home', drawer).addEventListener('click', e => {
+    e.preventDefault();
+    e.stopPropagation();
+    closeDrawer(false);
+    window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
+    if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+  });
   drawer.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeDrawer(!e.target.closest('a')); });
   document.addEventListener('keydown', e => {
     if (!drawer.classList.contains('is-open')) return;
@@ -731,26 +739,57 @@
 
   /* ---------------- Parallax ----------------
      Solo transform (sin reflujo), un cálculo por cuadro y nada con "reducir movimiento". */
-  /* Pescadito y barquito del título del menú: nadan/navegan con el desliz.
-     Solo se alejan del título (x hacia afuera), así nunca se sobreponen. */
+  /* Pescadito y barquito del título del menú: bajan con el desliz desde la foto
+     de arriba hasta su lugar junto a "Menú".
+     - El pez nada en S: se voltea hacia donde va y se inclina siguiendo la curva.
+     - El barco baja dando bordadas (zigzag), escorándose y meciéndose con las olas.
+     Al llegar se quedan quietos; nunca cruzan sobre el título. */
   const swim = $$('[data-swim]');
   if (swim.length) {
     let t2 = false;
+    const ease = t => 1 - Math.pow(1 - t, 3);
+    // Posición del recorrido para un avance p (0 arriba, 1 en su lugar)
+    const path = (kind, dir, p, D, W) => {
+      const r = 1 - ease(p);                       // lo que falta por recorrer
+      const y = -r * D;
+      let x;
+      if (kind === 'fish') x = dir * r * W * 0.7 + Math.sin(r * Math.PI * 3.2) * W * r;
+      else x = dir * r * W * 0.5 + (2 / Math.PI) * Math.asin(Math.sin(r * Math.PI * 2.5)) * W * 0.8 * r;
+      return [x, y];
+    };
     const go = () => {
       t2 = false;
       if (reduce.matches) return;
-      const vh = window.innerHeight;
+      const vh = window.innerHeight, vw = window.innerWidth;
+      const D = Math.min(460, vh * 0.55);
+      const W = Math.min(64, vw * 0.1);
       swim.forEach(el => {
         const box = el.parentElement.getBoundingClientRect();
-        if (box.bottom < -50 || box.top > vh + 50) return;
-        // p: 0 cuando el título entra por abajo, 1 cuando sale por arriba
-        const p = Math.max(0, Math.min(1, (vh - box.top) / (vh + box.height)));
-        const dir = +el.dataset.swim;          // -1 pez (izquierda), 1 barco (derecha)
-        const out = Math.abs(p - 0.5) * 2;      // 0 al centro de la pantalla, 1 en los bordes
-        const reach = Math.min(56, window.innerWidth * 0.1);
-        el.style.setProperty('--sx', `${(dir * out * reach).toFixed(1)}px`);
-        el.style.setProperty('--sy', `${((0.5 - p) * 36).toFixed(1)}px`);
-        el.style.setProperty('--sr', `${(dir * (p - 0.5) * 18).toFixed(1)}deg`);
+        if (box.top > vh + D || box.bottom < -60) return;
+        // p = 0 cuando el título entra por abajo; 1 cuando llega al 40 % de la pantalla
+        const p = Math.max(0, Math.min(1, (vh - box.top) / (vh * 0.6)));
+        const dir = +el.dataset.swim;              // -1 pez (izquierda), 1 barco (derecha)
+        const kind = dir < 0 ? 'fish' : 'boat';
+        const [x, y] = path(kind, dir, p, D, W);
+        const [x2, y2] = path(kind, dir, Math.min(1, p + 0.015), D, W);
+        const dx = x2 - x, dy = y2 - y, r = 1 - ease(p);
+        let flip = 1, rot = 0;
+        if (kind === 'fish') {
+          // mira hacia donde nada; inclinación según la curva, limitada
+          flip = dx < -0.05 ? -1 : 1;
+          const ang = Math.atan2(dy, Math.abs(dx) + 0.001) * 180 / Math.PI;
+          rot = flip * Math.max(-38, Math.min(38, ang * 0.6)) * Math.min(1, r * 4);
+        } else {
+          // escora contra el rumbo y se mece con las olas
+          flip = dx < -0.05 ? -1 : 1;
+          rot = (Math.max(-14, Math.min(14, -dx * 3)) + Math.sin(p * Math.PI * 7) * 7) * Math.min(1, r * 4);
+        }
+        el.style.setProperty('--sx', `${x.toFixed(1)}px`);
+        el.style.setProperty('--sy', `${y.toFixed(1)}px`);
+        el.style.setProperty('--sr', `${rot.toFixed(1)}deg`);
+        el.style.setProperty('--sf', r < 0.02 ? 1 : flip);
+        // aparecen ya sobre la foto (no encima de los botones de la portada)
+        el.style.opacity = Math.max(0, Math.min(1, (p - 0.06) / 0.1)).toFixed(2);
       });
     };
     const rq = () => { if (!t2) { t2 = true; requestAnimationFrame(go); } };

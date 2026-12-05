@@ -209,7 +209,10 @@ html[lang="es"] .lang__opt[data-l="es"], html[lang="en"] .lang__opt[data-l="en"]
 .drawer.is-open .drawer__panel { transform: none; }
 .drawer.is-closing .drawer__panel { transition-duration: 240ms; }
 .drawer__close { align-self: flex-end; width: 44px; height: 44px; border: 0; border-radius: 999px; background: rgba(255,255,255,.1); color: #fff; display: grid; place-items: center; }
-.drawer__logo { width: 150px; height: 150px; object-fit: cover; border-radius: 22px; align-self: center; box-shadow: 0 0 0 4px rgba(255,255,255,.08); }
+.drawer__home { align-self: center; display: block; border-radius: 22px; -webkit-tap-highlight-color: transparent; transition: transform 160ms var(--ease-out); }
+.drawer__home:active { transform: scale(.96); }
+.drawer__home:focus-visible { outline-offset: 4px; }
+.drawer__logo { width: 150px; height: 150px; object-fit: cover; border-radius: 22px; display: block; box-shadow: 0 0 0 4px rgba(255,255,255,.08); }
 .drawer__nav { display: flex; flex-direction: column; }
 .drawer__nav a {
   display: flex; justify-content: space-between; align-items: baseline;
@@ -331,10 +334,11 @@ html[lang="es"] .lang__opt[data-l="es"], html[lang="en"] .lang__opt[data-l="en"]
 .menu__wrap { position: relative; max-width: calc(860px + var(--gutter) * 2); }
 .menu__head { text-align: center; }
 .menu__titlerow { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 4vw, 34px); }
-.menu__head { overflow-x: clip; }
-/* Se mueven con el desliz, siempre hacia afuera del título: nunca lo tapan */
+.menu { overflow-x: clip; }
+.menu__head { position: relative; z-index: 2; }
+/* Bajan desde la foto de arriba con el desliz (ver app.js) */
 .mt-ico { height: auto; flex: none; pointer-events: none; will-change: transform;
-  transform: translate3d(var(--sx, 0px), var(--sy, 0px), 0) rotate(var(--sr, 0deg)); animation: bob 6s ease-in-out infinite alternate; }
+  transform: translate3d(var(--sx, 0px), var(--sy, 0px), 0) rotate(var(--sr, 0deg)) scaleX(var(--sf, 1)); animation: bob 6s ease-in-out infinite alternate; }
 .mt-ico--fish { width: clamp(54px, 14vw, 96px); }
 .mt-ico--boat { width: clamp(50px, 13vw, 86px); animation-delay: -3s; }
 .ornament { display: flex; align-items: center; justify-content: center; margin: 16px auto 0; width: min(280px, 70%); }

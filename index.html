@@ -91,12 +91,12 @@
     <button class="drawer__close" type="button" data-close aria-label="Cerrar menú" data-i18n-aria="drawer.close">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
-    <img class="drawer__logo" src="img/logo-navidad.webp" width="640" height="640" alt="Logo navideño de Ceviches del Pacífico">
+    <a class="drawer__home" href="#top" data-close aria-label="Ir al inicio" data-i18n-aria="nav.home"><img class="drawer__logo" src="img/logo-navidad.webp" width="640" height="640" alt=""></a>
     <nav class="drawer__nav" aria-label="Móvil">
       <a href="#menu" data-close><span data-i18n="nav.menu">Menú</span><i>01</i></a>
       <a href="#experiencia" data-close><span data-i18n="nav.exp">La experiencia</span><i>02</i></a>
       <a href="#opiniones" data-close><span data-i18n="nav.reviews">Opiniones</span><i>03</i></a>
-      <a href="#ubicacion" data-close><span data-i18n="nav.visit">Ubicación</span><i>04</i></a>
+      <a href="#ubicacion" data-close><span data-i18n="visit.title">Ubicación y horario</span><i>04</i></a>
     </nav>
     <a class="btn btn--wa drawer__wa" href="https://wa.me/50379093817" target="_blank" rel="noopener">
       <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="drawer.wa">Escribir por WhatsApp</span>
@@ -143,13 +143,13 @@
   <!-- MENÚ -->
   <section class="menu" id="menu" aria-labelledby="menu-title">
     <div class="wrap menu__wrap">
-      <header class="menu__head" data-reveal>
+      <header class="menu__head">
         <div class="menu__titlerow">
           <img class="mt-ico mt-ico--fish" src="img/deco/pez-color.svg" width="120" height="72" alt="" aria-hidden="true" data-swim="-1">
-          <h2 id="menu-title" class="h2" data-i18n="menu.title">Menú</h2>
+          <h2 id="menu-title" class="h2" data-reveal data-i18n="menu.title">Menú</h2>
           <img class="mt-ico mt-ico--boat" src="img/deco/barquito.svg" width="110" height="100" alt="" aria-hidden="true" data-swim="1">
         </div>
-        <div class="ornament" aria-hidden="true"><i></i></div>
+        <div class="ornament" aria-hidden="true" data-reveal style="--d:80ms"><i></i></div>
       </header>
 
       <img class="deco deco--m1" src="img/deco/pez-azul.svg" width="220" height="80" alt="" aria-hidden="true" data-parallax="-0.18">
