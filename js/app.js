@@ -603,7 +603,6 @@
   function markToday() {
     const now = new Date(), d = now.getDay(), min = now.getHours() * 60 + now.getMinutes();
     const CLOSE = 20 * 60;
-    const L = lang === 'en' ? ['S', 'M', 'T', 'W', 'T', 'F', 'S'] : ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
     const N = lang === 'en'
       ? { open: 'Open now · closes at 8 p.m.', soon: o => `Opens today at ${o}`, closed: 'Closed now · see you tomorrow' }
       : { open: 'Abierto ahora · cierra a las 8 p. m.', soon: o => `Abre hoy a las ${o}`, closed: 'Cerrado ahora · le esperamos mañana' };
@@ -612,8 +611,6 @@
       const on = days.includes(d);
       row.classList.toggle('today', on);
       if (on) row.setAttribute('data-today', UI[lang].today); else row.removeAttribute('data-today');
-      row.querySelector('.wk').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(k =>
-        `<i class="${days.includes(k) ? 'on' : ''}${k === d && on ? ' is-today' : ''}">${L[k]}</i>`).join('');
       const st = row.querySelector('.hrow__now');
       const open = +row.dataset.open;
       st.className = 'hrow__now';
